@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pebble Blog</title>
+<style>
+body{margin:0;font:16px/1.5 Georgia,serif;color:#222;background:#fff}
+#app{max-width:760px;margin:0 auto;padding:20px}
+.bd{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000}
+.box{background:#fff;border-radius:8px;padding:24px;width:420px;height:240px;box-sizing:border-box;z-index:1001}
+.center{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}
+body.modal-open{overflow:hidden}
+html.locked{overflow:hidden}
+body.dim::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000}
+#app.dim::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000}
+#cookie{position:fixed;left:0;right:0;bottom:0;background:#234;color:#fff;padding:16px 24px;z-index:900}
+#toast-root{position:fixed;inset:0;pointer-events:none;z-index:2000}
+#toast-root .toast{position:absolute;right:20px;top:20px;background:#060;color:#fff;padding:12px 18px;border-radius:6px;pointer-events:auto}
+</style></head><body>
+<div id="app">
+<h1>Ten things to know about the harbour wall</h1>
+<p><a href="#" id="probe">Probe link</a> near the top of the article. <button id="sitebtn">Show site message</button></p>
+<p>The council approved the plan on Tuesday after a long debate about the route and the cost of the works.</p>
+<div style="height:2600px;background:linear-gradient(#fff,#eef)">Long article body.</div>
+<p id="end">End of article.</p>
+</div>
+<script>
+window.__clicks=0;document.getElementById('probe').addEventListener('click',e=>{e.preventDefault();window.__clicks++});
+const v=new URLSearchParams(location.search).get('v');const delay=Number(new URLSearchParams(location.search).get('delay')||0);const pre=Number(new URLSearchParams(location.search).get('pre')||0);
+const BOX='<h2>Join our newsletter</h2><p>Get the best stories every morning. <a href="#">Privacy</a></p><input placeholder="Email"><button id="x">Close</button>';
+function el(tag,attrs,html){const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e}
+function closer(fn){document.addEventListener('click',e=>{if(e.target&&e.target.id==='x')fn()})}
+function show(){
+ if(pre)scrollTo(0,pre);
+ const app=document.getElementById('app');
+ if(v==='v1'){const bd=el('div',{class:'bd',id:'bd'});const b=el('div',{class:'box center',id:'box'},BOX);bd.append(b);document.body.append(bd);document.body.classList.add('modal-open');closer(()=>{bd.remove();document.body.classList.remove('modal-open')})}
+ if(v==='v2'){document.body.append(el('div',{class:'bd',id:'bd'}),el('div',{class:'box center',id:'box'},BOX));document.documentElement.style.overflow='hidden'}
+ if(v==='v3'){const y=scrollY;document.body.append(el('div',{class:'bd',id:'bd'}),el('div',{class:'box center',id:'box'},BOX));document.body.style.cssText='position:fixed;top:-'+y+'px;left:0;right:0'}
+ if(v==='v4'){document.body.append(el('div',{class:'box center',id:'box'},BOX));document.body.classList.add('dim','modal-open')}
+ if(v==='v5'){document.body.append(el('div',{class:'box center',id:'box'},BOX));app.classList.add('dim')}
+ if(v==='v6'){const d=el('dialog',{id:'box',style:'width:420px;height:240px'},BOX);document.body.append(d);d.showModal()}
+ if(v==='v7'){document.body.append(el('div',{id:'cookie'},'We use cookies to improve your experience. <button id="x">Accept</button> <a href="#">Settings</a>'))}
+ if(v==='v8'){const bd=el('div',{id:'bd',style:'position:absolute;top:0;left:0;width:100%;height:'+document.documentElement.scrollHeight+'px;background:rgba(0,0,0,.6);z-index:1000'});document.body.append(bd,el('div',{class:'box center',id:'box'},BOX));document.body.classList.add('modal-open')}
+ if(v==='v8b'){const bd=el('div',{id:'bd',style:'position:absolute;top:0;left:0;width:100%;height:'+document.documentElement.scrollHeight+'px;background:rgba(0,0,0,.6);z-index:1000'});document.body.append(bd,el('div',{class:'box center',id:'box'},BOX))}
+ if(v==='v9'){app.style.cssText='height:100vh;overflow:hidden;max-width:none;box-sizing:border-box';const bd=el('div',{class:'bd',id:'bd'});bd.append(el('div',{class:'box center',id:'box'},BOX));document.body.append(bd)}
+ if(v==='v10'){document.body.append(el('div',{id:'toast-root'}),el('div',{id:'cookie'},'We use cookies to improve your experience. <button id="x">Accept</button>'))}
+ if(v==='v11'){document.body.append(el('div',{class:'bd',id:'bd'}),el('div',{class:'box',id:'box',style:'position:absolute;left:50%;top:200px;margin-left:-210px'},BOX));document.body.classList.add('modal-open')}
+ if(v==='v12'){const w=el('div',{id:'wrap',style:'position:fixed;top:0;left:0;z-index:1000'});w.append(el('div',{class:'bd',id:'bd'}),el('div',{class:'box center',id:'box'},BOX));document.body.append(w)}
+ if(v==='v12b'){const w=el('div',{id:'wrap',style:'position:fixed;top:0;left:0;z-index:1000'});w.append(el('div',{class:'bd',id:'bd'}),el('div',{class:'box center',id:'box'},BOX));document.body.append(w);document.body.classList.add('modal-open')}
+ if(v==='v13'){document.body.append(el('div',{class:'bd',id:'bd'}),el('div',{class:'box center',id:'box'},BOX))}
+ if(v==='v14'){const bd=el('div',{class:'bd',id:'bd'});bd.append(el('div',{class:'box center',id:'box'},BOX));document.body.append(bd);addEventListener('wheel',e=>{if(document.getElementById('bd'))e.preventDefault()},{passive:false})}
+ if(v==='v15'){const bd=el('div',{class:'bd',id:'bd',style:'display:flex;align-items:center;justify-content:center'});const b=el('div',{class:'box',id:'box'},BOX);bd.append(b);document.body.append(bd);document.body.classList.add('modal-open');setInterval(()=>{if(!document.body.classList.contains('modal-open'))document.body.classList.add('modal-open')},500)}
+}
+document.getElementById('sitebtn').addEventListener('click',()=>{const r=document.getElementById('toast-root');if(r){const t=document.createElement('div');t.className='toast';t.id='sitetoast';t.textContent='Saved to your reading list';r.append(t)}});
+if(delay)setTimeout(show,delay);else show();
+</script></body></html>

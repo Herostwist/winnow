@@ -1,0 +1,52 @@
+# Typecheck, unit tests and the end-to-end suite on every push and pull request.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main] # main runs the same checks in release.yml
+    tags-ignore: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # The serial Chromium suite can take over an hour before setup and packaging.
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck and unit tests
+        run: npm test
+
+      - name: Install Playwright's Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the release zip
+        run: npm run package
+
+      - name: Verify the checksum and test the extracted extension
+        run: xvfb-run -a bash scripts/test-package.sh
+
+      - name: Upload test results on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          if-no-files-found: ignore

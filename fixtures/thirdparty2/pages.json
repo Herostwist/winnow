@@ -1,0 +1,18 @@
+{
+  "about": "Adversarial pages written by the independent reviewer in round 2 (not by the developer who tunes Winnow), copied unchanged except that the reviewer's {{P}} port placeholder is now {{PORT}}. A regression set, reported separately from the developer's fixtures and from round 1's third-party set. Ground truth is in gt attributes (ad / neg; native.html also has one 'mixed' and one 'neutral' block, which are not scored) with the name in x-name. Host names are the reviewer's (HOSTS in the reviewer's run-adv.mjs; sigcache's from bugs.mjs). The reviewer recorded no host for frames and embeds2, so those two were chosen here; neither page's ground truth depends on the page host beyond the frames being on other hosts. sigcache.html has no gt (it is a bug page for reviewer finding N1; tests/e2e/regress2.spec.ts checks it), so it adds nothing to the counts. Tests resolve every host to 127.0.0.1.",
+  "pages": [
+    { "name": "r2-marketplace", "host": "www.flipside-market.test", "file": "thirdparty2/marketplace.html" },
+    { "name": "r2-mediakit", "host": "www.tidewater-gazette.test", "file": "thirdparty2/mediakit.html" },
+    { "name": "r2-longread", "host": "quillandcompass.test", "file": "thirdparty2/longread.html" },
+    { "name": "r2-dialogs", "host": "www.harbourlight-weekly.test", "file": "thirdparty2/dialogs.html" },
+    { "name": "r2-feed", "host": "murmur-social.test", "file": "thirdparty2/feed.html" },
+    { "name": "r2-native", "host": "www.dailybrief-herald.test", "file": "thirdparty2/native.html" },
+    { "name": "r2-docs", "host": "brightdocs.test", "file": "thirdparty2/docs.html" },
+    { "name": "r2-shadow", "host": "www.lumen-components.test", "file": "thirdparty2/shadow.html" },
+    { "name": "r2-frames", "host": "www.hollowbrook-cu.test", "file": "thirdparty2/frames.html" },
+    { "name": "r2-embeds2", "host": "www.tanner-reeve.test", "file": "thirdparty2/embeds2.html" },
+    { "name": "r2-sigcache", "host": "www.fenland-weather.test", "file": "thirdparty2/sigcache.html" },
+    { "name": "r2-bigfeed", "host": "thescroll-news.test", "file": "thirdparty2/bigfeed.html", "scrollMs": 40 },
+    { "name": "r2-spa", "host": "pinecone-app.test", "file": "app/discover", "navigate": "nav.tabs a[data-r=story]" }
+  ]
+}

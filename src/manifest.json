@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "Winnow — local AI ad blocker",
+  "short_name": "Winnow",
+  "homepage_url": "https://github.com/Herostwist/winnow",
+  "version": "__VERSION__",
+  "description": "Hides adverts with an AI model running on your own computer. No filter lists, no cloud.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA/E0saaGzjTgif7aOc6JETX/0IaHIY5OTcvgap5YT2lQwtxqPgLM/5mFn3NLr948+lvEAksw39fWmPcP6jMEqFf/pCPJp+kljKiMZpGhVNyzAiXiKEAt0BomG2HUJL6h+rSWiaxFzgC/yDDtj+aYkfK8gfi5or/6EeHFm6lQcNri9IAC/pjZib3mGgzX/sV5ORxtCFpbNc5rtodCPyhWgsegKJgzCOyAcQZrNVCRufsTXmsqPCNZnGHBUnaAtEVeRk17vxThJp0e7vp1rIDPS90Ogc5xAZGp69PkVQNKLKr+UofG3IAueTsVT05CIUa5NUKfMDzOrjQ7nC8Dt6tlggQIDAQAB",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Winnow",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "all_frames": false,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "frames.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "hide-ads": {
+      "suggested_key": {
+        "default": "Alt+Shift+W",
+        "mac": "Alt+Shift+W"
+      },
+      "description": "Hide ads on this page"
+    }
+  }
+}

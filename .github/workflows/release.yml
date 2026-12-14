@@ -1,0 +1,143 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+# Allocate versions serially, including when pushes arrive during the test suite.
+concurrency:
+  group: winnow-main-releases
+  queue: max
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      tagged: ${{ steps.plan.outputs.tagged }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Select the release version for this commit
+        id: plan
+        run: node --experimental-strip-types scripts/release-version.ts >> "$GITHUB_OUTPUT"
+
+      - name: Set the version in the disposable checkout
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: npm version --no-git-tag-version --ignore-scripts --allow-same-version "$VERSION"
+
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run package
+      - name: Verify the version and checksum
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          cd release
+          sha256sum --check "winnow-$VERSION.zip.sha256"
+          unzip -p "winnow-$VERSION.zip" manifest.json | jq -e --arg v "$VERSION" '.version == $v'
+
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: winnow-${{ steps.plan.outputs.version }}-${{ github.run_attempt }}
+          path: |
+            release/*.zip
+            release/*.sha256
+            release/INSTALL.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  browser:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Match the version in the packaged extension
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: npm version --no-git-tag-version --ignore-scripts --allow-same-version "$VERSION"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.verify.outputs.artifact }}
+          merge-multiple: true
+          path: release
+      - name: Test the extracted release ZIP
+        run: xvfb-run -a bash scripts/test-package.sh --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+
+  publish:
+    needs: [verify, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.verify.outputs.artifact }}
+          merge-multiple: true
+          path: release
+      - name: Publish the tested assets at the pushed commit
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.verify.outputs.version }}
+          TAGGED: ${{ needs.verify.outputs.tagged }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          zip="winnow-$VERSION.zip"
+          sha256sum --check "$zip.sha256"
+          args=(--target "$GITHUB_SHA")
+          if [[ "$TAGGED" == true ]]; then
+            if gh release view "$tag" --json url; then
+              echo "Release already exists for this commit. Leaving it intact."
+              exit 0
+            fi
+            args+=(--verify-tag)
+          fi
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          cat > notes.md <<NOTES
+          Winnow hides ads in Chromium browsers using a bundled model. It works offline without a model server. Ads may appear briefly and network requests can still go through.
+
+          Download **$zip**, extract it to a permanent folder, open your browser’s extensions page, enable **Developer mode** and choose **Load unpacked**. Select the folder containing manifest.json. The source archives require a build.
+
+          [Install and update]($url/blob/$tag/README.md#install) · [Privacy]($url/blob/$tag/docs/PRIVACY.md) · [Changes]($url/blob/$tag/CHANGELOG.md)
+          NOTES
+          gh release create "$tag" "$zip" "$zip.sha256" INSTALL.txt \
+            "${args[@]}" --title "Winnow $VERSION" --notes-file notes.md

@@ -1,0 +1,40 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Nachrichten – Weserblick</title>
+<!-- Round 5 (tester 1): rebuilt from a German news front page whose "ANZEIGE" streaming card was
+     never discovered. The card sits in a flex-wrapped section of story columns; its badge is
+     drawn absolutely over the picture; it links to the site's own streaming-guide subdomain.
+     The whole card must go and both neighbouring columns must stay. -->
+<style>
+body{font:16px/1.5 Georgia,serif;margin:0;background:#fff;color:#111}
+main{max-width:1008px;margin:0 auto}
+section.row{position:relative;display:flex;flex-wrap:wrap;width:100%;border-top:2px solid #e64415;margin-top:24px}
+.col{position:relative;box-sizing:border-box;padding:0 24px}
+.w4{width:33.333%}.w8{width:66.666%}.w12{width:100%}
+article{padding:24px 0}
+h2,h3{font:700 20px/1.25 system-ui;margin:8px 0}
+h2 a,h3 a,section a{color:#111;text-decoration:none}
+.meta{font:12px system-ui;color:#666;display:flex;align-items:center;gap:8px;margin-top:12px}
+.box{background:#f4f4f4;padding:16px}
+.pic{position:relative;margin-bottom:16px}
+.pic img{display:block;width:100%;height:auto;border-radius:4px}
+.badge{position:absolute;left:0;top:0;background:#f4f4f4;padding:4px 8px}
+.badge span{font:12px system-ui;letter-spacing:.08em;color:#666}
+.lead{display:flex;flex-direction:row-reverse;gap:24px}
+.lead figure{margin:0;width:66%}
+.lead div{width:34%}
+</style></head><body><main>
+<section class="row" id="sect">
+  <div class="col w12"><h2 style="margin-top:12px"><a href="/thema/kultur/">Kultur</a></h2></div>
+  <div class="col w12"><article class="lead" id="lead"><figure><a href="/kultur/oper-bremen-saison"><img src="/img/616x411/Oper.svg" width="616" height="411" alt=""></a></figure><div><header><h2><a href="/kultur/oper-bremen-saison">Die Oper wagt den Neuanfang</a></h2></header><section><a href="/kultur/oper-bremen-saison">Nach zwei schwierigen Jahren setzt das Haus auf junge Regie und ein neues Publikum.</a></section><div class="meta"><span>5 Min</span><button aria-label="Zur Merkliste hinzufügen">☆</button></div></div></article></div>
+  <div class="col w4" id="nb-left"><article><div class="pic"><a href="/kultur/buchmesse-bilanz"><img src="/img/288x192/Buchmesse.svg" width="288" height="192" alt=""></a></div><header><h3><a href="/kultur/buchmesse-bilanz">Buchmesse zieht positive Bilanz</a></h3></header><section><a href="/kultur/buchmesse-bilanz">Mehr Besucher als im Vorjahr, aber weniger Aussteller aus dem Ausland.</a></section><div class="meta"><span>3 Min</span><button aria-label="Zur Merkliste hinzufügen">☆</button></div></article></div>
+  <div class="col w4" id="anzeige-card"><article><div class="box">
+      <div class="pic"><a href="http://streaming-guide.weserblick.test:{{PORT}}/serien/wer-zum-teufel-ist-hamish"><img src="/img/256x144/Hamish.svg" width="256" height="144" alt=""></a><div class="badge"><span>ANZEIGE</span></div></div>
+      <header><h3><a href="http://streaming-guide.weserblick.test:{{PORT}}/serien/wer-zum-teufel-ist-hamish">Wer zum Teufel ist Hamish? – Die neue Serie bei Paravista+</a></h3></header>
+      <section style="font-size:15px"><a href="http://streaming-guide.weserblick.test:{{PORT}}/serien/wer-zum-teufel-ist-hamish">Er ist charmant, wortgewandt und weiß genau, was andere hören wollen. Doch hinter der Fassade verbirgt sich ein Mann, der niemandem die Wahrheit sagt.</a></section>
+  </div></article></div>
+  <div class="col w4" id="nb-right"><article><div class="pic"><a href="/kultur/filmpreis-nominierungen"><img src="/img/288x192/Filmpreis.svg" width="288" height="192" alt=""></a></div><header><h3><a href="/kultur/filmpreis-nominierungen">Das sind die Nominierten für den Filmpreis</a></h3></header><section><a href="/kultur/filmpreis-nominierungen">Zwei Debüts und ein Dokumentarfilm führen die Liste an.</a></section><div class="meta"><span>4 Min</span><button aria-label="Zur Merkliste hinzufügen">☆</button></div></article></div>
+</section>
+<section class="row" id="sect2">
+  <div class="col w8" id="story-a"><article><header><h3><a href="/wirtschaft/werften">Werften hoffen auf neue Aufträge</a></h3></header><section><a href="/wirtschaft/werften">Der Bund will den Schiffbau stärker fördern. Die Branche reagiert vorsichtig.</a></section></article></div>
+  <div class="col w4" id="story-b"><article><header><h3><a href="/sport/werder">Werder siegt im Nordderby</a></h3></header><section><a href="/sport/werder">Ein spätes Tor entscheidet das Spiel.</a></section></article></div>
+</section>
+</main></body></html>

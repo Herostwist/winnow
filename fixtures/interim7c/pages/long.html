@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Long Read Review</title><style>body{margin:0;font:16px/1.5 Georgia,serif}main{max-width:760px;margin:0 auto;padding:20px}.adunit{border:1px solid #ddd;padding:8px;margin:16px 0;background:#f7f7f7}.lbl{display:block;font:11px Arial;color:#777;text-transform:uppercase}.card{border:1px solid #ddd;padding:10px;margin:10px 0;display:flex;gap:10px}</style></head><body><main id="m"><h1>The long read</h1>
+<script>
+const q=new URLSearchParams(location.search);const N=Number(q.get('n')||300),ADS=Number(q.get('ads')||0);let h='';
+for(let i=0;i<N;i++){h+=`<p>Paragraph ${i+1}. The council approved the plan on Tuesday after a long debate about the route and the cost of the works, which begin in spring and last two years.</p>`;
+ if(i%10===5)h+=`<div class="card"><img src="/img/120x80/Story${i%7}.svg" width="120" height="80" alt=""><div><h3><a href="/story/${i}">Related story number ${i}</a></h3><p>A short summary of the related story.</p></div></div>`;
+ if(ADS&&i%Math.max(1,Math.floor(N/ADS))===3)h+=`<div class="adunit"><span class="lbl">Advertisement</span><a href="http://www.brandshop.test:{{PORT}}/landing?i=${i}"><img src="/img/600x150/Brand${i%5}.svg" width="600" height="150" alt=""></a></div>`;}
+document.write(h);
+</script></main></body></html>

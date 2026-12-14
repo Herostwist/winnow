@@ -1,0 +1,50 @@
+# Default real-site audit list for `npm run audit`. One URL per line; # starts a comment.
+# Varied, mostly ad-carrying pages, plus a few ad-free controls. Sites that answer 403 or a
+# bot challenge to automated Chromium are skipped and reported as skipped.
+# The tester's round-1 problem pages come first.
+https://techcrunch.com/
+https://www.dictionary.com/browse/serendipity
+https://www.youtube.com/watch?v=jNQXAC9IVRw
+# News
+https://www.theguardian.com/uk
+https://www.independent.co.uk/
+https://www.cnn.com/
+https://www.foxnews.com/
+https://www.businessinsider.com/
+https://news.yahoo.com/
+https://www.msn.com/en-gb
+https://www.huffpost.com/
+# Tech / games / entertainment
+https://www.theverge.com/
+https://www.cnet.com/
+https://www.ign.com/
+# Reference / utility
+https://www.thesaurus.com/browse/happy
+https://www.weather.com/
+https://www.speedtest.net/
+# Recipes
+https://www.foodnetwork.com/recipes/food-network-kitchen/basic-vanilla-cake-recipe-2043654
+# Shopping / search with sponsored listings
+https://duckduckgo.com/html/?q=running+shoes
+https://www.bing.com/search?q=running+shoes
+# More news, tech and lifestyle
+https://www.mirror.co.uk/
+https://www.express.co.uk/
+https://www.standard.co.uk/
+https://metro.co.uk/
+https://www.techradar.com/
+https://www.tomsguide.com/
+https://www.pcgamer.com/
+https://www.engadget.com/
+https://www.wired.com/
+https://arstechnica.com/
+https://www.bbcgoodfood.com/recipes/easy-chocolate-cake
+https://www.timeanddate.com/weather/uk/london
+https://www.wordreference.com/definition/serendipity
+# Removed after answering 403 / a bot challenge to automated Chromium on 2026-12-08:
+# dailymail.co.uk, forbes.com, gamespot.com, imdb.com, fandom.com, merriam-webster.com,
+# accuweather.com, stackoverflow.com, allrecipes.com, ebay.co.uk
+# Ad-free controls (nothing should be marked)
+https://en.wikipedia.org/wiki/Bread
+https://github.com/microsoft/playwright
+https://www.gov.uk/

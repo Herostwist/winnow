@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Homes to rent in Ashby — Ashby Homes</title>
+<style>/*BASE*/ body{font-family:system-ui,sans-serif}</style></head><body>
+<header class="site"><b>Ashby Homes</b><nav><a href="/">Rent</a><a href="/buy">Buy</a><a href="/agents">Agents</a></nav></header>
+<main class="one">
+<h1>Homes to rent in Ashby</h1>
+<p>Listings are refreshed every hour from our partner agents.</p>
+<h2>Same-site frame (our own listings app)</h2>
+<iframe id="same" src="/any/inner-feed.html" width="760" height="520" frameborder="0" title="Listings"></iframe>
+<h2>Cross-site frame (a partner agent's listings)</h2>
+<iframe id="cross" src="http://partner-agent.test:{{PORT}}/any/inner-feed.html" width="760" height="520" frameborder="0" title="Partner listings"></iframe>
+
+<h2>Featured (web components)</h2>
+<div id="wc" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px"></div>
+<h2>Agent of the month (closed shadow root)</h2>
+<div id="closed"></div>
+<h2>Slotted</h2>
+<x-frame id="slotted"><span slot="flag" class="flag">Sponsored</span><a slot="body" href="http://lettings-plus.test:{{PORT}}/land">Lettings Plus: zero deposit renting</a></x-frame>
+<script>
+class HomeCard extends HTMLElement{connectedCallback(){const s=this.attachShadow({mode:'open'});const sp=this.hasAttribute('paid');
+ s.innerHTML=`<style>.c{border:1px solid #ddd;border-radius:8px;padding:10px;font:14px system-ui}.t{font-size:11px;color:#777}img{width:100%}</style><div class="c">${sp?'<div class="t">Sponsored</div>':''}<img src="/img/220x130/${encodeURIComponent(this.getAttribute('t'))}.svg" alt=""><h3><a href="${this.getAttribute('href')}">${this.getAttribute('t')}</a></h3><div>${this.getAttribute('p')}</div></div>`}}
+customElements.define('home-card',HomeCard);
+const wc=document.getElementById('wc');
+[['Garden flat, Elm Row','£950 pcm','/l/10',0],['QuickLet: list your home free','From £0','http://quicklet.test:{{PORT}}/land',1],['Cottage, Church Lane','£1,300 pcm','/l/12',0],['Loft, Station Yard','£1,050 pcm','/l/13',0]].forEach(([t,p,h,paid],i)=>{const e=document.createElement('home-card');e.setAttribute('t',t);e.setAttribute('p',p);e.setAttribute('href',h);if(paid){e.setAttribute('paid','');e.setAttribute("gt", 'ad');e.setAttribute("x-name", 'wc-sponsored-card')}else{e.setAttribute("gt", 'keep');e.setAttribute("x-name", 'wc-card-'+i)}wc.appendChild(e)});
+const c=document.getElementById('closed');c.setAttribute("gt", 'keep');c.setAttribute("x-name", 'closed-shadow-host');const cs=c.attachShadow({mode:'closed'});cs.innerHTML='<div style="border:1px solid #ddd;padding:12px;font:14px system-ui"><b>Harper &amp; Lane</b> — 41 homes let in March. <a href="/agents/harper-lane">See their listings</a></div>';
+class XFrame extends HTMLElement{connectedCallback(){const s=this.attachShadow({mode:'open'});s.innerHTML='<div style="border:1px solid #ddd;border-radius:8px;padding:12px;font:14px system-ui;width:420px;min-height:60px"><div style="font-size:11px;color:#777"><slot name="flag"></slot></div><img src="/img/400x120/Lettings%20Plus.svg" alt=""><div><slot name="body"></slot></div></div>'}}
+customElements.define('x-frame',XFrame);document.getElementById('slotted').setAttribute('gt','ad');document.getElementById('slotted').setAttribute('x-name','slotted-sponsored');
+</script>
+</main>
+<footer class="site"><a href="/about">About</a></footer>
+</body></html>

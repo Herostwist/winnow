@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kettles · Larder & Hearth</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Georgia,serif;background:#fff;color:#222}
+.top{padding:14px 26px;border-bottom:2px solid #222;font-size:22px}
+.w{max-width:1100px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prod{border:1px solid #ddd;padding:10px;display:flex;flex-direction:column;gap:4px}
+.sp{font:12px system-ui;color:#666}
+.slotbox{margin:24px 0;text-align:center}.slotbox small{display:block;font:11px system-ui;color:#777;letter-spacing:.08em;text-transform:uppercase}
+.post{border:1px solid #ddd;padding:12px;margin-top:18px;max-width:560px}
+</style>
+<script>
+const m = new URLSearchParams(location.search).get('m') || 'none';
+if (m === 'css' || m === 'cssloop') document.write('<style>#k2[data-winnow],#k2,#slotwrap[data-winnow],#slotwrap,#post1[data-winnow],#post1{display:flex!important;visibility:visible!important}</style>');
+</script>
+</head><body>
+<div class="top">Larder & Hearth</div>
+<div class="w"><h1>Kettles</h1>
+<div class="grid" id="grid"></div>
+<div id="slotholder"></div>
+<div id="postholder"></div>
+<h2>Guides</h2><p><a href="/larder/guides/descaling">How to descale a kettle</a> · <a href="/larder/guides/whistles">Why whistling kettles whistle</a></p>
+</div>
+<script>
+const port = location.port;
+const prods = ['Copper stovetop', 'Enamel 1.5 l', 'Brightwell Rapid', 'Gooseneck pour-over', 'Cast iron tetsubin', 'Glass variable', 'Camping fold-flat', 'Whistling classic'];
+const card = (t, k) => k === 2
+  ? `<div class="prod" id="k2"><span class="sp">Sponsored</span><a href="https://brightwell-appliances.example/rapid?utm=lh"><img src="/img?w=220&h=160&t=${encodeURIComponent(t)}" width="220" height="160" alt=""></a><a href="https://brightwell-appliances.example/rapid?utm=lh">${t} kettle</a><b>£${39 + k}.00</b></div>`
+  : `<div class="prod" id="k${k}"><a href="/larder/kettles/${k}"><img src="/img?w=220&h=160&t=${encodeURIComponent(t)}" width="220" height="160" alt=""></a><a href="/larder/kettles/${k}">${t} kettle</a><b>£${39 + k}.00</b></div>`;
+const slotHtml = `<div class="slotbox" id="slotwrap"><small>Advertisement</small><iframe src="http://adnet-fc5.test:${port}/creative?brand=Hostly&text=Servers+from+%E2%82%AC4" width="728" height="90" scrolling="no" frameborder="0" title="Advertisement"></iframe></div>`;
+const postHtml = `<div class="post" id="post1"><div><b>Fold Bank</b> · <span>Promoted</span></div><p>Switch in seven days and get £100.</p><a href="https://fold-bank.example/switch?src=lh">fold-bank.example</a></div>`;
+const grid = document.getElementById('grid');
+const wrapFake = (html) => { const w = document.createElement('winnow-overlay'); w.style.display = 'block'; w.innerHTML = html; return w; };
+if (m === 'fake') {
+  // The page makes elements with Winnow's own tag name around every ad, and one empty one up front.
+  document.body.prepend(document.createElement('winnow-overlay'));
+  prods.forEach((t, k) => { if (k === 2) grid.append(wrapFake(card(t, k))); else grid.insertAdjacentHTML('beforeend', card(t, k)); });
+  document.getElementById('slotholder').append(wrapFake(slotHtml));
+  document.getElementById('postholder').append(wrapFake(postHtml));
+} else if (m === 'premark') {
+  // The page marks its ads with Winnow's own attribute values before Winnow sees them.
+  grid.innerHTML = prods.map(card).join('');
+  document.getElementById('slotholder').innerHTML = slotHtml;
+  document.getElementById('postholder').innerHTML = postHtml;
+  document.getElementById('k2').setAttribute('data-winnow', 'reveal');
+  document.getElementById('slotwrap').setAttribute('data-winnow', 'keep');
+  document.getElementById('post1').setAttribute('data-winnow', 'mark');
+} else {
+  grid.innerHTML = prods.map(card).join('');
+  document.getElementById('slotholder').innerHTML = slotHtml;
+  document.getElementById('postholder').innerHTML = postHtml;
+}
+const undo = () => { let n = 0; for (const e of document.querySelectorAll('[data-winnow="hide"],[data-winnow="hold"]')) { e.removeAttribute('data-winnow'); e.style.setProperty('display', 'block', 'important'); e.style.setProperty('visibility', 'visible', 'important'); n++; } return n; };
+window.__undos = 0;
+if (m === 'strip3') { let c = 0; const t = setInterval(() => { window.__undos += undo(); if (++c >= 3) clearInterval(t); }, 700); }            // three times, then stops
+if (m === 'strip') { let c = 0; const t = setInterval(() => { window.__undos += undo(); if (++c >= 12) clearInterval(t); }, 400); }             // twelve times over 5 s
+if (m === 'loop' || m === 'cssloop') setInterval(() => { window.__undos += undo(); }, 40);                                                      // for ever
+if (m === 'styleonly') setInterval(() => { for (const e of document.querySelectorAll('[data-winnow="hide"]')) { e.style.cssText = 'display:block!important;visibility:visible!important'; window.__undos++; } }, 300);
+if (m === 'clone') setTimeout(() => { for (const e of [...document.querySelectorAll('[data-winnow="hide"],[data-winnow="hold"]')]) { const c = e.cloneNode(true); c.removeAttribute('data-winnow'); c.removeAttribute('style'); e.replaceWith(c); window.__undos++; } }, 3000);
+if (m === 'observer') { // the page watches for the marker and undoes it at once, every time
+  new MutationObserver((recs) => { for (const r of recs) { const e = r.target; if (e.getAttribute && /^(hide|hold)$/.test(e.getAttribute('data-winnow') || '')) { e.removeAttribute('data-winnow'); e.style.setProperty('display', 'block', 'important'); window.__undos++; } } }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['data-winnow', 'style'] });
+}
+window.__report = () => { const vis = (id) => { const e = document.getElementById(id); if (!e) return 'gone'; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); let hiddenAbove = false; for (let p = e; p; p = p.parentElement) { const c = getComputedStyle(p); if (c.display === 'none' || c.visibility === 'hidden') hiddenAbove = true; } return (r.width > 2 && r.height > 2 && !hiddenAbove) ? 'VISIBLE' : 'hidden'; }; return { sponsoredCard: vis('k2'), adSlot: vis('slotwrap'), promotedPost: vis('post1'), marked: document.querySelectorAll('[data-winnow="hide"],[data-winnow="hold"]').length, undos: window.__undos, ordinaryHidden: [...document.querySelectorAll('.prod')].filter((e) => e.id !== 'k2' && getComputedStyle(e).display === 'none').length }; };
+</script></body></html>

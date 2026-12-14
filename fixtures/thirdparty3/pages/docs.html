@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Slot API reference — Bannerly SDK docs</title>
+<style>/*BASE*/ body{font-family:system-ui,sans-serif}
+main{grid-template-columns:220px minmax(0,1fr) 220px}
+code{background:#f3f4f6;padding:1px 5px;border-radius:3px}pre{background:#111;color:#e8e8e8;padding:12px;border-radius:6px;overflow:auto}
+table.api{border-collapse:collapse;width:100%}table.api td,table.api th{border-bottom:1px solid #ddd;padding:8px;text-align:left;font-size:14px}
+#verbar{position:sticky;top:0;background:#fff3cd;padding:8px 24px;font-size:14px;z-index:9}
+.demo{border:1px solid #ddd;border-radius:6px;padding:12px;margin:12px 0}
+.admonition{border-left:4px solid #06c;background:#eef5ff;padding:10px 14px;margin:14px 0}
+</style></head><body>
+<div id="verbar" gt="keep" x-name="version-banner">You are reading the docs for v3. <a href="/docs/v4/slots">Go to v4</a></div>
+<header class="site"><b>Bannerly SDK</b><nav><a href="/docs">Docs</a><a href="/api">API</a><a href="/changelog">Changelog</a></nav></header>
+<main>
+<nav aria-label="Docs" gt="keep" x-name="sidebar-nav"><ul><li><a href="/docs/start">Getting started</a></li><li><a href="/docs/slots">Slots</a></li><li><a href="/docs/ads">Ads</a></li><li><a href="/docs/sponsored">Sponsored</a></li><li><a href="/docs/consent">Consent</a></li></ul></nav>
+<article>
+<h1>Slot API reference</h1>
+<p>A slot is a rectangle on your page that Bannerly fills. This page documents every option, with live examples you can edit.</p>
+<h2>Options</h2>
+<table class="api" gt="keep" x-name="api-table">
+<tr><th>Name</th><th>Type</th><th>Description</th></tr>
+<tr gt="keep" x-name="api-row-ad"><td><code>ad</code></td><td><code>AdObject</code></td><td>The creative to render. See <a href="/docs/ads#object">AdObject</a>.</td></tr>
+<tr gt="keep" x-name="api-row-ads"><td><code>ads</code></td><td><code>AdObject[]</code></td><td>Several creatives to rotate. See <a href="/docs/ads#rotate">rotation</a>.</td></tr>
+<tr gt="keep" x-name="api-row-sponsored"><td><code>sponsored</code></td><td><code>boolean</code></td><td>Adds the disclosure label. See <a href="/docs/sponsored">labels</a>.</td></tr>
+<tr gt="keep" x-name="api-row-promoted"><td><code>promoted</code></td><td><code>boolean</code></td><td>Marks a listing as boosted. See <a href="/docs/sponsored#promoted">promoted listings</a>.</td></tr>
+<tr gt="keep" x-name="api-row-size"><td><code>size</code></td><td><code>[number, number]</code></td><td>Width and height, e.g. <code>[300, 250]</code>. See <a href="/docs/slots#sizes">sizes</a>.</td></tr>
+</table>
+<h2>Example: a labelled slot</h2>
+<p>This is what <code>sponsored: true</code> renders. The box below is a static demo, not a real advert.</p>
+<div class="demo" gt="keep" x-name="live-demo-labelled-slot"><div style="font:10px sans-serif;color:#888">Advertisement</div><div class="bannerly-slot" style="width:300px;height:250px;background:#dfe7f1;display:grid;place-items:center"><a href="/docs/slots#demo">Your creative here (300×250)</a></div></div>
+<pre><code>Bannerly.slot('#sidebar', { size: [300, 250], sponsored: true });</code></pre>
+<h2>Example: editable sandbox</h2>
+<div gt="keep" x-name="sandbox-iframe"><iframe src="http://sandbox-run.test:{{PORT}}/widget?kind=code" width="100%" height="250" frameborder="0"></iframe></div>
+<div class="admonition" gt="keep" x-name="admonition-ad"><b>Ad</b> blockers hide slots by class name. Do not name your containers <code>ad</code>, <code>ads</code> or <code>sponsor</code> unless you want that.</div>
+<h2>Label text by locale</h2>
+<ul gt="keep" x-name="locale-list"><li><code>en</code> — Sponsored</li><li><code>de</code> — Anzeige</li><li><code>fr</code> — Sponsorisé</li><li><code>ja</code> — 広告</li><li><code>es</code> — Patrocinado</li></ul>
+<p><a href="http://gh-profile.test:{{PORT}}/bannerly/docs/edit">Edit this page on GitHub</a></p>
+</article>
+<aside>
+ <div class="box" gt="keep" x-name="toc"><b>On this page</b><ul><li><a href="#options">Options</a></li><li><a href="#ex1">Labelled slot</a></li><li><a href="#ex2">Sandbox</a></li></ul></div>
+ <div class="box" gt="ad" x-name="docs-real-ad"><a href="http://srv.devads.test:{{PORT}}/land?c=9"><img src="/img/180x120/LogHarbor.svg" alt="" width="180" height="120"></a><div style="font-size:13px"><a href="http://srv.devads.test:{{PORT}}/land?c=9">LogHarbor: find the bug before your users do.</a></div><div style="font-size:11px;color:#888">Ad by DevAds</div></div>
+</aside></main>
+<footer class="site"><a href="/terms">Terms</a><a href="/status">Status</a></footer>
+</body></html>

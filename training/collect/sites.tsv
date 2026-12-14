@@ -1,0 +1,240 @@
+# url	lang	category   (crawl list for training/collect/crawl.mjs; split is by site, it+ja held out whole)
+https://www.theguardian.com/international	en	news
+https://www.independent.co.uk/	en	news
+https://www.dailymail.co.uk/home/index.html	en	news
+https://nypost.com/	en	news
+https://www.foxnews.com/	en	news
+https://www.usatoday.com/	en	news
+https://www.huffpost.com/	en	news
+https://www.nbcnews.com/	en	news
+https://www.cbsnews.com/	en	news
+https://www.latimes.com/	en	news
+https://www.sfgate.com/	en	news
+https://www.mirror.co.uk/	en	news
+https://www.express.co.uk/	en	news
+https://www.thesun.co.uk/	en	news
+https://www.newsweek.com/	en	news
+https://www.theverge.com/	en	tech
+https://www.techradar.com/	en	tech
+https://www.tomsguide.com/	en	tech
+https://www.tomshardware.com/	en	tech
+https://www.cnet.com/	en	tech
+https://www.zdnet.com/	en	tech
+https://www.engadget.com/	en	tech
+https://arstechnica.com/	en	tech
+https://slashdot.org/	en	forum
+https://www.xda-developers.com/	en	tech
+https://www.businessinsider.com/	en	news
+https://www.forbes.com/	en	news
+https://www.marketwatch.com/	en	finance
+https://finance.yahoo.com/	en	finance
+https://www.investopedia.com/	en	reference
+https://www.msn.com/en-us	en	portal
+https://www.merriam-webster.com/dictionary/serendipity	en	reference
+https://www.dictionary.com/browse/serendipity	en	reference
+https://www.thesaurus.com/browse/happy	en	reference
+https://www.wikihow.com/Main-Page	en	reference
+https://en.wikipedia.org/wiki/Bicycle	en	reference
+https://starwars.fandom.com/wiki/Main_Page	en	reference
+https://www.imdb.com/title/tt0111161/	en	reference
+https://www.rottentomatoes.com/	en	reference
+https://genius.com/	en	reference
+https://www.ign.com/	en	games
+https://www.gamespot.com/	en	games
+https://www.healthline.com/	en	health
+https://www.webmd.com/	en	health
+https://www.verywellhealth.com/	en	health
+https://www.allrecipes.com/	en	recipe
+https://www.foodnetwork.com/recipes	en	recipe
+https://www.simplyrecipes.com/	en	recipe
+https://www.bbcgoodfood.com/	en	recipe
+https://www.delish.com/	en	recipe
+https://www.tasteofhome.com/	en	recipe
+https://weather.com/	en	weather
+https://www.accuweather.com/	en	weather
+https://www.wunderground.com/	en	weather
+https://www.timeanddate.com/weather/	en	weather
+https://stackoverflow.com/questions	en	forum
+https://old.reddit.com/r/technology/	en	forum
+https://www.city-data.com/forum/	en	forum
+https://forums.tomshardware.com/	en	forum
+https://www.ebay.com/sch/i.html?_nkw=headphones	en	shopping
+https://www.etsy.com/search?q=mug	en	shopping
+https://www.amazon.com/s?k=headphones	en	shopping
+https://www.bing.com/search?q=car+insurance+quotes	en	search
+https://html.duckduckgo.com/html/?q=cheap+flights	en	search
+https://search.yahoo.com/search?p=car+insurance	en	search
+https://www.speedtest.net/	en	tool
+https://www.lifehacker.com/	en	blog
+https://boingboing.net/	en	blog
+https://www.ranker.com/	en	blog
+https://www.thoughtco.com/	en	reference
+https://www.spiegel.de/	de	news
+https://www.bild.de/	de	news
+https://www.welt.de/	de	news
+https://www.chip.de/	de	tech
+https://www.t-online.de/	de	news
+https://www.focus.de/	de	news
+https://www.heise.de/	de	tech
+https://www.chefkoch.de/	de	recipe
+https://www.wetter.com/	de	weather
+https://www.lemonde.fr/	fr	news
+https://www.lefigaro.fr/	fr	news
+https://www.20minutes.fr/	fr	news
+https://www.ouest-france.fr/	fr	news
+https://www.marmiton.org/	fr	recipe
+https://www.jeuxvideo.com/	fr	games
+https://www.meteofrance.com/	fr	weather
+https://elpais.com/	es	news
+https://www.marca.com/	es	sport
+https://as.com/	es	sport
+https://www.20minutos.es/	es	news
+https://www.elmundo.es/	es	news
+https://www.recetasgratis.net/	es	recipe
+https://www.corriere.it/	it	news
+https://www.repubblica.it/	it	news
+https://www.gazzetta.it/	it	sport
+https://www.giallozafferano.it/	it	recipe
+https://www.ilmeteo.it/	it	weather
+https://www.nu.nl/	nl	news
+https://www.telegraaf.nl/	nl	news
+https://www.uol.com.br/	pt	news
+https://g1.globo.com/	pt	news
+https://www.publico.pt/	pt	news
+https://www.yahoo.co.jp/	ja	portal
+https://www.asahi.com/	ja	news
+https://news.livedoor.com/	ja	news
+https://kakaku.com/	ja	shopping
+https://www.onet.pl/	pl	news
+https://www.wp.pl/	pl	portal
+https://www.aftonbladet.se/	sv	news
+https://www.expressen.se/	sv	news
+https://www.aol.com/	en	portal
+https://www.yahoo.com/	en	portal
+https://people.com/	en	news
+https://www.usmagazine.com/	en	news
+https://www.today.com/	en	news
+https://www.thedailybeast.com/	en	news
+https://www.salon.com/	en	news
+https://slate.com/	en	news
+https://www.vox.com/	en	news
+https://apnews.com/	en	news
+https://www.bbc.com/news	en	news
+https://www.telegraph.co.uk/	en	news
+https://metro.co.uk/	en	news
+https://www.standard.co.uk/	en	news
+https://www.manchestereveningnews.co.uk/	en	news
+https://www.dailystar.co.uk/	en	news
+https://www.thestar.com/	en	news
+https://www.cbc.ca/news	en	news
+https://www.news.com.au/	en	news
+https://www.nzherald.co.nz/	en	news
+https://www.pcmag.com/	en	tech
+https://www.pcworld.com/	en	tech
+https://www.howtogeek.com/	en	tech
+https://www.makeuseof.com/	en	tech
+https://www.androidauthority.com/	en	tech
+https://9to5mac.com/	en	tech
+https://www.macrumors.com/	en	tech
+https://www.pcgamer.com/	en	games
+https://www.wired.com/	en	tech
+https://www.espn.com/	en	sport
+https://www.cbssports.com/	en	sport
+https://www.si.com/	en	sport
+https://www.goodhousekeeping.com/	en	lifestyle
+https://www.womansday.com/	en	lifestyle
+https://www.eatingwell.com/	en	recipe
+https://www.seriouseats.com/	en	recipe
+https://www.thekitchn.com/	en	recipe
+https://www.mayoclinic.org/	en	health
+https://www.wordreference.com/definition/serendipity	en	reference
+https://www.thefreedictionary.com/serendipity	en	reference
+https://www.bing.com/search?q=best+vpn	en	search
+https://search.yahoo.com/search?p=running+shoes	en	search
+https://www.ecosia.org/search?q=car+insurance	en	search
+https://www.newegg.com/p/pl?d=headphones	en	shopping
+https://www.argos.co.uk/search/headphones/	en	shopping
+https://www.sueddeutsche.de/	de	news
+https://www.faz.net/	de	news
+https://www.n-tv.de/	de	news
+https://www.stern.de/	de	news
+https://www.computerbild.de/	de	tech
+https://www.gutefrage.net/	de	forum
+https://www.leparisien.fr/	fr	news
+https://www.liberation.fr/	fr	news
+https://www.01net.com/	fr	tech
+https://www.doctissimo.fr/	fr	health
+https://www.allocine.fr/	fr	reference
+https://www.abc.es/	es	news
+https://www.lavanguardia.com/	es	news
+https://www.xataka.com/	es	tech
+https://www.eltiempo.es/	es	weather
+https://www.ilsole24ore.com/	it	news
+https://www.fanpage.it/	it	news
+https://www.tomshw.it/	it	tech
+https://www.ansa.it/	it	news
+https://www.libero.it/	it	portal
+https://www.itmedia.co.jp/	ja	tech
+https://news.yahoo.co.jp/	ja	news
+https://www.nikkansports.com/	ja	sport
+https://tabelog.com/	ja	reference
+https://www.ad.nl/	nl	news
+https://tweakers.net/	nl	tech
+https://www.interia.pl/	pl	portal
+https://www.gazeta.pl/	pl	news
+https://www.terra.com.br/	pt	news
+https://www.tecmundo.com.br/	pt	tech
+https://www.dn.se/	sv	news
+https://www.svd.se/	sv	news
+https://www.walmart.com/search?q=coffee+maker	en	shopping	r4
+https://www.target.com/s?searchTerm=headphones	en	shopping	r4
+https://www.bestbuy.com/site/searchpage.jsp?st=laptop	en	shopping	r4
+https://www.currys.co.uk/search?q=laptop	en	shopping	r4
+https://www.johnlewis.com/search?search-term=kettle	en	shopping	r4
+https://www.wayfair.com/keyword.php?keyword=desk	en	shopping	r4
+https://www.homedepot.com/s/drill	en	shopping	r4
+https://www.otto.de/suche/kaffeemaschine/	de	shopping	r4
+https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=kopfh%C3%B6rer	de	shopping	r4
+https://www.mediamarkt.de/de/search.html?query=laptop	de	shopping	r4
+https://www.cdiscount.com/search/10/casque+audio.html	fr	shopping	r4
+https://www.fnac.com/SearchResult/ResultList.aspx?Search=casque	fr	shopping	r4
+https://www.pccomponentes.com/buscar/?query=portatil	es	shopping	r4
+https://www.elcorteingles.es/search-nwx/1/?s=cafetera	es	shopping	r4
+https://www.ceneo.pl/;szukaj-ekspres+do+kawy	pl	shopping	r4
+https://www.x-kom.pl/szukaj?q=laptop	pl	shopping	r4
+https://www.empik.com/szukaj/produkt?q=sluchawki	pl	shopping	r4
+https://www.coolblue.nl/zoeken?query=koffiezetapparaat	nl	shopping	r4
+https://www.aliexpress.com/w/wholesale-headphones.html	en	shopping	r4
+https://www.kaufland.de/s/?search_value=staubsauger	de	shopping	r4
+https://search.brave.com/search?q=buy+running+shoes	en	search	r4
+https://www.startpage.com/do/search?q=buy+laptop	en	search	r4
+https://www.qwant.com/?q=acheter+chaussures	fr	search	r4
+https://search.aol.com/aol/search?q=car+insurance	en	search	r4
+https://www.mojeek.com/search?q=coffee+machine	en	search	r4
+https://www.theatlantic.com/	en	news	r4
+https://inews.co.uk/	en	news	r4
+https://www.irishtimes.com/	en	news	r4
+https://www.walesonline.co.uk/	en	news	r4
+https://www.liverpoolecho.co.uk/	en	news	r4
+https://www.thetimes.com/	en	news	r4
+https://www.rte.ie/news/	en	news	r4
+https://www.zeit.de/index	de	news	r4
+https://www.tagesspiegel.de/	de	news	r4
+https://www.lexpress.fr/	fr	news	r4
+https://www.lepoint.fr/	fr	news	r4
+https://www.elconfidencial.com/	es	news	r4
+https://www.eldiario.es/	es	news	r4
+https://www.rp.pl/	pl	news	r4
+https://www.money.pl/	pl	finance	r4
+https://www.o2.pl/	pl	portal	r4
+https://natemat.pl/	pl	news	r4
+https://www.fakt.pl/	pl	news	r4
+https://www.pudelek.pl/	pl	lifestyle	r4
+https://www.dziennik.pl/	pl	news	r4
+https://www.spidersweb.pl/	pl	tech	r4
+https://www.benchmark.pl/	pl	tech	r4
+https://www.gry-online.pl/	pl	games	r4
+https://www.komputerswiat.pl/	pl	tech	r4
+https://www.businessinsider.com.pl/	pl	finance	r4
+https://www.trouw.nl/	nl	news	r4
+https://www.digitaltrends.com/	en	tech	r4

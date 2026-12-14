@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tide Times</title>
+<style>body{margin:0;font:16px/1.5 Georgia,serif}nav{padding:10px 24px;border-bottom:1px solid #ccc;display:flex;gap:16px}main{max-width:760px;margin:0 auto;padding:16px}.adunit{border:1px solid #ddd;padding:8px;margin:16px 0;background:#f7f7f7}.lbl{display:block;font:11px Arial;text-transform:uppercase;color:#777}</style></head><body>
+<nav><a href="/app/home" data-r="home" id="go-home">Home</a><a href="/app/sport" data-r="sport" id="go-sport">Sport</a><a href="/app/travel" data-r="travel" id="go-travel">Travel</a></nav>
+<main id="view"></main>
+<script>
+const P='{{PORT}}';
+const ad=(id,brand,label)=>`<div class="adunit" id="${id}"><span class="lbl">${label}</span><a href="http://www.brandshop.test:${P}/landing?c=${id}"><img src="/img/600x180/${brand}.svg" width="600" height="180" alt=""></a></div>`;
+const para=(n,t)=>Array.from({length:n},(_,i)=>`<p id="${t}-p${i}">${t} story paragraph ${i+1}. The council approved the plan on Tuesday after a long debate about the route and the cost.</p>`).join('');
+const routes={home:()=>`<h1>Home</h1>${para(2,'home')}${ad('adA','Boots','Advertisement')}${para(3,'home2')}${ad('adA2','Coats','Sponsored')}${para(8,'home3')}`,
+ sport:()=>`<h1>Sport</h1>${para(1,'sport')}${ad('adB','Tickets','Advertisement')}${para(10,'sport2')}`,
+ travel:()=>`<h1>Travel</h1>${para(12,'travel')}`};
+function render(r){document.getElementById('view').innerHTML=(routes[r]||routes.home)();document.title='Tide Times: '+r}
+function cur(){return (location.pathname.split('/').pop()||'home').replace('spa.html','home')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-r]');if(!a)return;e.preventDefault();history.pushState({},'', '/app/'+a.dataset.r);render(a.dataset.r)});
+addEventListener('popstate',()=>render(cur()));
+render(cur());
+</script></body></html>

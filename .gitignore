@@ -1,0 +1,51 @@
+node_modules/
+dist/
+release/
+release-candidates/
+test-results/
+playwright-report/
+eval-results/
+.cache/
+.DS_Store
+audit-results/
+labelled-results/
+.build-*/
+# Training data: crawled third-party pages and screenshots (not ours to redistribute) and
+# per-row probabilities. Rebuild with the steps in docs/TRAINING.md.
+training/data/
+training/results/*.npy
+training/train/.venv/
+reviews/
+
+# Round 6 crawl output and run logs (third-party pages and screenshots; not redistributed)
+corpus-results/
+logs/
+
+# Intermediate working snapshots and local tooling
+.merge11/
+.ruff_cache/
+__pycache__/
+.venv/
+.env
+.env.*
+*.pem
+*.key
+assets/model/reader/
+
+# Development captures, judge inputs and per-page results stay local.
+research/builtin-spike/data/
+audit/adfree/embeds-visited.jsonl
+audit/adfree/embeds-pages.jsonl
+audit/adfree2/pages.jsonl
+audit/calib/*.jsonl
+training/results/server-cache-*.json
+training/results/tune-misses-*.json
+training/results/errors_*.json
+training/results/gate_rows.json
+
+# Keep evaluation splits, annotations, model experiments and crawl records local.
+/audit/*
+!/audit/urls.txt
+/training/label/human_labels.jsonl
+/training/results/
+/research/builtin-spike/

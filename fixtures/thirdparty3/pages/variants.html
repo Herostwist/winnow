@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Workspace — Tidewater Studio</title>
+<style>/*BASE*/ body{font-family:system-ui,sans-serif}
+.pl{position:relative;width:640px;height:360px;background:#000;color:#fff;margin-bottom:8px}
+.ov{position:absolute;left:10px;bottom:50px;background:rgba(0,0,0,.6);padding:6px 10px;display:flex;gap:10px}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kc{border:1px solid #ddd;border-radius:6px;padding:10px;margin-bottom:8px;background:#fff}
+.ini{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#567;color:#fff;font-size:11px}
+table.t{border-collapse:collapse;font-size:14px}table.t td,table.t th{border-bottom:1px solid #ddd;padding:7px 12px;text-align:left}
+.chip{font-size:11px;border-radius:10px;padding:2px 8px;background:#e7f0ff;color:#135}
+h2{margin-top:34px}
+</style></head><body>
+<header class="site"><b>Tidewater Studio</b><nav><a href="/">Home</a><a href="/board">Board</a><a href="/reports">Reports</a></nav></header>
+<main class="one">
+<h1>Workspace</h1>
+<h2>a. Player with a light-DOM video element and an ad overlay</h2>
+<div class="pl" gt="keep" x-name="a-player-video-el"><video width="640" height="360" muted playsinline poster="/img/640x360/Film.svg"></video><div class="ov"><span>Ad</span><span>0:09</span><a href="http://brand-a.test:{{PORT}}/land" style="color:#fd0">Learn more</a><button>Skip Ad</button></div></div>
+<h2>b. Web-component player (video in shadow root) with a light-DOM ad overlay</h2>
+<div class="pl" gt="keep" x-name="b-player-shadow-video"><x-player></x-player><div class="ov"><span>Ad</span><span>0:09</span><a href="http://brand-b.test:{{PORT}}/land" style="color:#fd0">Learn more</a><button>Skip Ad</button></div></div>
+<h2>c. Board</h2>
+<div class="kan">
+ <div><h4>To do</h4><div class="kc" gt="keep" x-name="c-kanban-AD"><a href="/card/1">Redraw the harbour map</a><div><span class="ini">AD</span> <small>Due Friday</small></div></div><div class="kc" gt="keep" x-name="c-kanban-JM"><a href="/card/2">Proof the spring brochure</a><div><span class="ini">JM</span> <small>Due Monday</small></div></div><div class="kc" gt="keep" x-name="c-kanban-LW"><a href="/card/3">Book the print slot</a><div><span class="ini">LW</span> <small>No date</small></div></div></div>
+ <div><h4>Doing</h4><div class="kc" gt="keep" x-name="c-kanban-AD2"><a href="/card/4">Signage for the quay</a><div><span class="ini">AD</span> <small>Due today</small></div></div><div class="kc" gt="keep" x-name="c-kanban-PR"><a href="/card/5">Website photos</a><div><span class="ini">PR</span> <small>Due Tuesday</small></div></div><div class="kc" gt="keep" x-name="c-kanban-SK"><a href="/card/6">Menu boards</a><div><span class="ini">SK</span> <small>Due Wednesday</small></div></div></div>
+ <div><h4>Done</h4><div class="kc" gt="keep" x-name="c-kanban-TB"><a href="/card/7">Ferry timetable poster</a><div><span class="ini">TB</span></div></div><div class="kc" gt="keep" x-name="c-kanban-AD3"><a href="/card/8">Regatta programme</a><div><span class="ini">AD</span></div></div><div class="kc" gt="keep" x-name="c-kanban-JM2"><a href="/card/9">Lifeboat fundraiser flyer</a><div><span class="ini">JM</span></div></div></div>
+</div>
+<h2>d. Live score</h2>
+<table class="t" gt="keep" x-name="d-tennis-score"><tr><th>Player</th><th>Sets</th><th>Games</th><th>Points</th></tr><tr gt="keep" x-name="d-tennis-row-AD"><td><a href="/players/okafor"><img src="/img/24x16/NG.svg" alt="" width="24" height="16"> C. Okafor</a></td><td>1</td><td>4</td><td>AD</td></tr><tr><td><a href="/players/lindqvist"><img src="/img/24x16/SE.svg" alt="" width="24" height="16"> M. Lindqvist</a></td><td>1</td><td>4</td><td>40</td></tr></table>
+<h2>e. Traffic by channel</h2>
+<table class="t" gt="keep" x-name="e-analytics-table"><tr><th>Channel</th><th>Visits</th><th>Share</th><th></th></tr><tr gt="keep" x-name="e-row-organic"><td>Organic</td><td>18,204</td><td>52%</td><td><a href="/reports/organic">View report</a></td></tr><tr gt="keep" x-name="e-row-ads"><td>Ads</td><td>6,110</td><td>17%</td><td><a href="/reports/ads">View report</a></td></tr><tr gt="keep" x-name="e-row-sponsored"><td>Sponsored</td><td>2,480</td><td>7%</td><td><a href="/reports/sponsored">View report</a></td></tr><tr gt="keep" x-name="e-row-direct"><td>Direct</td><td>8,300</td><td>24%</td><td><a href="/reports/direct">View report</a></td></tr></table>
+<h2>f. Staff changes</h2>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="card" gt="keep" x-name="f-staff-promoted"><img src="/img/64x64/NO.svg" alt="" width="64" height="64"><div><a href="/staff/nia"><b>Nia Owens</b></a> <span class="chip">Promoted</span><p>Now senior designer, from 1 April.</p></div></div><div class="card" gt="keep" x-name="f-staff-joined"><img src="/img/64x64/RK.svg" alt="" width="64" height="64"><div><a href="/staff/ravi"><b>Ravi Kapoor</b></a> <span class="chip">Joined</span><p>Junior illustrator, from 8 April.</p></div></div><div class="card" gt="keep" x-name="f-staff-left"><img src="/img/64x64/EB.svg" alt="" width="64" height="64"><div><a href="/staff/elin"><b>Elin Berg</b></a> <span class="chip">Left</span><p>We wish Elin well in Oslo.</p></div></div></div>
+<h2>g. Articles with linked kickers</h2>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)"><article class="card" gt="keep" x-name="g-kicker-link-ads"><a class="chip" href="/topics/ads">Ads</a><h3><a href="/a/1">What the new ad label rules mean for studios</a></h3><p>Three things to change before June.</p></article><article class="card" gt="keep" x-name="g-kicker-link-design"><a class="chip" href="/topics/design">Design</a><h3><a href="/a/2">Type for wayfinding</a></h3><p>Why condensed faces fail at distance.</p></article><article class="card" gt="keep" x-name="g-kicker-link-sponsored"><a class="chip" href="/topics/sponsored">Sponsored</a><h3><a href="/a/3">How we label sponsored work</a></h3><p>Our policy, in plain words.</p></article></div>
+<h2>h. Timeline</h2>
+<div gt="keep" x-name="h-timeline" class="card"><div style="display:flex;gap:10px;align-items:center;margin:6px 0"><b>43</b><span>AD</span><a href="/history/43"><img src="/img/90x60/Fort.svg" alt=""></a><span>The Romans build a fort at the river mouth.</span></div><div style="display:flex;gap:10px;align-items:center;margin:6px 0"><b>1204</b><span>AD</span><a href="/history/1204"><img src="/img/90x60/Charter.svg" alt=""></a><span>King John grants the harbour its charter.</span></div><div style="display:flex;gap:10px;align-items:center;margin:6px 0"><b>1887</b><span>AD</span><a href="/history/1887"><img src="/img/90x60/Pier.svg" alt=""></a><span>The iron pier opens to the public.</span></div></div>
+<h2>i. Settings</h2>
+<div class="card" gt="keep" x-name="i-settings-rows"><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>Ads</span><span><a href="/settings/ads">Personalised <b>On</b> ›</a></span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>Notifications</span><span><a href="/settings/notifications">Email only ›</a></span></div><div style="display:flex;justify-content:space-between;padding:8px 0"><span>Language</span><span><a href="/settings/language">English ›</a></span></div></div>
+<h2>j. Dictionary entry</h2>
+<div class="card" gt="keep" x-name="j-dictionary-entry"><h2 style="margin:0">advertisement</h2><div><i>noun</i> · /ədˈvɜːtɪsmənt/ <a href="/audio/advertisement.mp3">Listen</a></div><ol><li>A notice or announcement in a public medium promoting a product, service or event.</li><li>A person or thing regarded as a means of recommending something.</li></ol><div>Synonyms: <a href="/w/notice">notice</a>, <a href="/w/announcement">announcement</a>, <a href="/w/commercial">commercial</a>, <a href="/w/promotion">promotion</a></div><img src="/img/200x100/Billboard.svg" alt=""></div>
+</main>
+<script>
+class XPlayer extends HTMLElement{connectedCallback(){const s=this.attachShadow({mode:'open'});s.innerHTML='<video width="640" height="360" muted playsinline poster="/img/640x360/Film%20B.svg"></video><div style="position:absolute;left:0;right:0;bottom:0;height:36px;background:#111"><button>▶</button></div>'}}
+customElements.define('x-player',XPlayer);
+</script>
+<footer class="site"><a href="/about">About</a></footer>
+</body></html>

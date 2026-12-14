@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Live page</title><style>/*BASE*/ .msg{padding:4px 0;border-bottom:1px solid #eee} table{border-collapse:collapse} td{border:1px solid #ccc;padding:4px 10px}</style></head><body>
+<header class="site"><b>Livedesk</b><nav><a href="/">Home</a></nav></header>
+<main class="one"><h1>Live scores and chat</h1>
+<table id="scores"></table>
+<article class="post" gt="ad"><div class="meta">BetterBoots · <span>Sponsored</span></div><h3><a href="http://betterboots.test:{{PORT}}/land">BetterBoots: winter sale</a></h3><p>Free delivery.</p></article>
+<div id="chat"></div>
+<div id="clock"></div>
+</main>
+<script>
+const rows=30;const t=document.getElementById('scores');t.innerHTML=Array.from({length:rows},(_,i)=>`<tr><td>Team ${i}</td><td class="s">0</td><td class="m">0'</td></tr>`).join('');
+let k=0;const chat=document.getElementById('chat');
+// 50 text updates/s in the table, 10 chat messages/s (old ones removed), a clock every frame
+setInterval(()=>{for(let j=0;j<5;j++){const r=t.rows[(k+j)%rows];r.cells[1].textContent=String(k%7);r.cells[2].textContent=(k%90)+"'";}k++;},100);
+setInterval(()=>{const d=document.createElement('div');d.className='msg';d.innerHTML=`<b>fan${k}</b> what a goal that was, number ${k}`;chat.prepend(d);while(chat.childElementCount>60)chat.lastChild.remove();},100);
+(function tick(){document.getElementById('clock').textContent=new Date().toISOString();requestAnimationFrame(tick)})();
+</script></body></html>

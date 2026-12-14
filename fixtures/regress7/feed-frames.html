@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>How to get pregnant fast – ParentNest</title>
+<!-- Round 7 (wrong-hide classes 2 and 3), rebuilt from two live pages:
+     1. A parenting site's "Advertisement" box holding a script-written frame (titled "Media Bytes"
+        by its vendor) that shows the site's own "Trending Shorts": five video tiles that play in
+        place, no links. Site content: the frame must stay.
+     2. A tech site's article slot (named like an ad) holding a script-written recommendation
+        frame: one of the site's own stories and one paid "Ad" card through a click redirect.
+        Mostly the site's content: the frame must not go whole.
+     A real ad frame (a 300×250 creative in an "Advertisement" slot) sits in the sidebar. -->
+<style>
+body{font:17px/1.6 Georgia,serif;margin:0}main{max-width:1360px;margin:0 auto;padding:0 15px}
+.adv{margin:24px 0}.adv .cap{font:11px Arial;text-transform:uppercase;letter-spacing:.1em;color:#777;text-align:center}
+.cols{display:flex;gap:30px}.cols article{flex:1}.cols aside{width:300px}
+.ad-slot-inarticle{width:680px;margin:20px auto}
+</style></head><body><main>
+<h1>How to get pregnant fast</h1>
+<div class="cols"><article>
+<p>Trying to conceive can take time. Most couples conceive within a year, and there are a few things that can help along the way, from tracking ovulation to looking after your general health.</p>
+<p>Your most fertile days are the five days before ovulation and the day of ovulation itself. An ovulation calculator or test kit can help you find them.</p>
+<div class="ad-slot-inarticle" id="reco-slot"><iframe id="reco" width="680" height="260" frameborder="0" scrolling="no"></iframe></div>
+<p>Eating well, staying active and cutting back on alcohol all help. Talk to your doctor before you start trying, especially about folic acid.</p>
+</article>
+<aside><div class="adv" id="side-ad"><div class="cap">Advertisement</div><iframe src="http://ads.adserver-net.test:{{PORT}}/ads/creative.html?w=300&h=250&brand=Northwind%20Prenatal&text=Prenatal%20vitamins%20-%2015%25&host=northwind-vitamins.test" width="300" height="250" frameborder="0" scrolling="no"></iframe></div></aside></div>
+<div class="adv" id="shorts-box"><div class="cap">Advertisement</div><div id="792816613"><iframe id="shorts" title="Media Bytes" width="1330" height="549" frameborder="0" scrolling="no"></iframe></div></div>
+<p>More articles: <a href="/baby/sleep">Baby sleep</a> · <a href="/baby/feeding">Feeding</a></p>
+</main>
+<script>
+const P = location.port, site = location.host;
+const shorts = ['Got travel plans with your baby coming up? Pack these', 'Baby sleep expertise with our sleep coach', 'How do I avoid interventions during labor?', 'Snack dinners for busy parents', 'Your first week at home with a newborn'];
+const reel = `<style>body{margin:0;font:14px Arial}.hd{height:44px;font:bold 22px Arial;padding:0 15px;line-height:44px}ul{display:flex;gap:10px;margin:0;padding:0 15px;list-style:none}li{width:250px;height:490px;position:relative;background:#222;border-radius:12px;overflow:hidden}li img,li video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.b{position:absolute;left:12px;right:12px;bottom:12px;color:#fff}.cta{display:block;margin-top:8px;padding:12px;background:#fff;color:#000;text-align:center;border-radius:6px;font-weight:bold}</style>
+<div class="reel-body"><div class="hd">Trending Shorts</div><ul class="swiper-wrapper">${shorts.map((t, i) => `<li class="swiper-slide"><img src="http://${site}/img/250x490/Short${i}.svg" alt=""><video muted playsinline poster="http://${site}/img/250x490/Short${i}.svg"></video><div class="b"><div class="title">${t}</div><div class="cta">WATCH NOW</div></div></li>`).join('')}</ul></div>`;
+const sd = document.getElementById('shorts').contentDocument; sd.open(); sd.write(reel); sd.close();
+const reco = `<style>body{margin:0;font:15px Arial}.row{display:flex;gap:20px}.card{width:330px}.card img{display:block}.card a{color:#111;text-decoration:none}.badge{font-size:11px;color:#888}</style>
+<div class="row"><div class="card"><a href="http://${site}/2026/12/08/ia/jornal-acusa-empresa-de-ia"><img src="http://${site}/img/330x180/Story.svg" width="330" height="180" alt=""></a><a href="http://${site}/2026/12/08/ia/jornal-acusa-empresa-de-ia"><div>Newspaper accuses an AI company of copying its reporting</div></a></div>
+<div class="card"><a href="http://click.recoads-net.test:${P}/redir?url=https%3A%2F%2Fwww.solar-panels-offer.test%2Flp%3Fcid%3D8812&tok=Zx81kQ2w9vB3nT6yLp0sDfG4hJk7MnQ"><img src="http://img.recoads-net.test:${P}/img/330x180/Solar.svg" width="330" height="180" alt=""><div>Homeowners are cutting their power bills with this solar plan</div><span class="badge">Ad · SolarWise</span></a></div></div>`;
+const rd = document.getElementById('reco').contentDocument; rd.open(); rd.write(reco); rd.close();
+</script></body></html>

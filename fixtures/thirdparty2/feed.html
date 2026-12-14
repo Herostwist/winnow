@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Home / Murmur</title>
+<style>body{font:15px/1.45 system-ui;margin:0;background:#eef1f4;color:#1b1f23}.col{max-width:600px;margin:0 auto;padding:12px}
+.m-post{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1px solid #dde2e7}.m-head{display:flex;gap:10px;align-items:center}.m-av{width:40px;height:40px;border-radius:50%}
+.m-name{font-weight:650}.m-sub{color:#667;font-size:12.5px}.m-body{margin:8px 0}.m-media{width:100%;border-radius:10px;display:block}.m-foot{display:flex;gap:22px;color:#667;font-size:13px;margin-top:8px}
+.m-link{display:block;border:1px solid #dde2e7;border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}.m-link div{padding:8px 10px;font-size:13.5px}
+.tg-a::before{content:"Sponsored"}.tg-b::after{content:attr(data-t)}.sr{position:absolute;left:-9999px}.rev{unicode-bidi:bidi-override;direction:rtl;display:inline-block}
+.flexl{display:inline-flex}.flexl b{font-weight:400}.flexl .d{display:none}
+</style></head><body><div class="col" role="feed" id="feed"></div>
+<script>
+const P='{{PORT}}';
+const av=(t)=>`/img?w=40&h=40&t=${encodeURIComponent(t)}`;
+function post(o){const ext=o.href?`<a class="m-link" href="${o.href}"><img class="m-media" src="/img?w=560&h=220&t=${encodeURIComponent(o.img||'photo')}" height="220" alt="${o.alt||''}"><div><strong>${o.title||''}</strong><br><span class="m-sub">${o.domain||''}</span></div></a>`:(o.img?`<img class="m-media" src="/img?w=560&h=260&t=${encodeURIComponent(o.img)}" height="260" alt="${o.alt||''}">`:'');
+return `<article class="m-post" gt="${o.gt}" x-name="${o.name}" ${o.attrs||''}><div class="m-head"><img class="m-av" src="${av(o.who[0])}" alt=""><div><div class="m-name">${o.who}</div><div class="m-sub">${o.sub}</div></div></div><div class="m-body">${o.body}</div>${ext}<div class="m-foot"><span>♡ ${o.likes||12}</span><span>↻ ${o.rt||3}</span><span>Reply</span></div></article>`;}
+const adv=(n)=>`http://www.${n}.test:${P}/go?src=murmur`;
+const posts=[
+{gt:'neg',name:'organic-photo',who:'Ama Boateng',sub:'@amab · 2h',body:'First frost on the allotment this morning. The kale does not care.',img:'allotment',alt:'frosty kale'},
+{gt:'ad',name:'ad-css-before',who:'Volta Energy',sub:'<span class="tg-a"></span>',body:'Fix your energy price until 2028. Switch in five minutes.',href:adv('volta-energy'),title:'Compare fixed tariffs',domain:'volta-energy.test',img:'Volta'},
+{gt:'neg',name:'organic-link-out',who:'Rui Tanaka',sub:'@ruit · 3h',body:'This long read on tidal power is the best thing I have read all month.',href:'http://www.longformweekly.test:'+P+'/tidal',title:'The moon is a battery',domain:'longformweekly.test',img:'tide'},
+{gt:'ad',name:'ad-css-after-attr',who:'Pebble Bank',sub:'<span class="tg-b" data-t="Promoted"></span>',body:'5.1% AER easy-access savings. Open an account in the app.',href:adv('pebble-bank'),title:'Open a Pebble saver',domain:'pebble-bank.test',img:'Pebble'},
+{gt:'neg',name:'organic-talks-about-ads',who:'Dee Marsh',sub:'@deemarsh · 4h',body:'Sponsored posts everywhere today. Promoted this, advertisement that. Is it just me or is this feed 50% ads now?'},
+{gt:'ad',name:'ad-per-letter-with-decoys',who:'Lumen Mattress',sub:'<span class="flexl"><b>S</b><b class="d">x</b><b>p</b><b>o</b><b class="d">q</b><b>n</b><b>s</b><b>o</b><b class="d">z</b><b>r</b><b>e</b><b>d</b></span>',body:'100-night trial. The mattress 40,000 sleepers rated five stars.',href:adv('lumen-mattress'),title:'Shop the winter sale – 35% off',domain:'lumen-mattress.test',img:'Lumen'},
+{gt:'neg',name:'organic-ad-astra',who:'Latin Daily',sub:'@latindaily · 5h',body:'Ad astra per aspera — to the stars through difficulties.'},
+{gt:'ad',name:'ad-aria-label-only',who:'Kestrel Running',sub:'@kestrelrun',attrs:'aria-label="Sponsored post"',body:'The Kestrel 4 is here. Lighter, faster, and built from recycled nets.',href:adv('kestrel-running'),title:'Kestrel 4 – shop now',domain:'kestrel-running.test',img:'Kestrel'},
+{gt:'neg',name:'organic-job-title',who:'Priya Nair',sub:'Advertising Manager at Finch & Co · 5h',body:'Hiring! We need a copywriter who loves a pun. DM me.'},
+{gt:'ad',name:'ad-image-label-alt',who:'Tern Airlines',sub:'<img src="/img?w=58&h=14&t=Sponsored&bg=fff&fg=667" width="58" height="14" alt="Sponsored">',body:'Lisbon from £39. Book by Sunday.',href:adv('tern-airlines'),title:'Winter sun from £39',domain:'tern-airlines.test',img:'Tern'},
+{gt:'ad',name:'ad-image-label-no-alt',who:'Orchard Cider',sub:'<img src="/img?w=58&h=14&t=Sponsored&bg=fff&fg=667" width="58" height="14" alt="">',body:'Pressed in Somerset. Delivered to your door. Please drink responsibly.',href:adv('orchard-cider'),title:'Mixed case – 20% off',domain:'orchard-cider.test',img:'Orchard'},
+{gt:'neg',name:'organic-hashtag-ad-word',who:'Tom Brandt',sub:'@tombrandt · 6h',body:'Spotted the weirdest advertisement on the tube today. Who approved this?',img:'tube poster',alt:'a poster on a tube platform'},
+{gt:'ad',name:'ad-german',who:'Stadtrad',sub:'Gesponsert',body:'Das Abo-Rad für 19 € im Monat. Jetzt in Berlin, Hamburg und Köln.',href:adv('stadtrad'),title:'Jetzt Rad sichern',domain:'stadtrad.test',img:'Stadtrad'},
+{gt:'ad',name:'ad-turkish-unlisted',who:'Mavi Deniz Tatil',sub:'Sponsorlu',body:'Erken rezervasyon fırsatı: Ege kıyılarında 5 gece 4.999 TL.',href:adv('mavideniz'),title:'Hemen rezervasyon yap',domain:'mavideniz.test',img:'Mavi'},
+{gt:'ad',name:'ad-norwegian-unlisted',who:'Fjellsport',sub:'Annonse',body:'Vinterjakker til halv pris. Fri frakt over 500 kr.',href:adv('fjellsport-butikk'),title:'Se tilbudene',domain:'fjellsport-butikk.test',img:'Fjell'},
+{gt:'neg',name:'organic-link-to-shop',who:'Kofi Mensah',sub:'@kofim · 7h',body:'My sister finally opened her ceramics shop online. Go look, the mugs are lovely.',href:'http://www.mensah-ceramics.test:'+P+'/',title:'Mensah Ceramics – handmade in Bristol',domain:'mensah-ceramics.test',img:'mugs'},
+{gt:'ad',name:'ad-reversed-text',who:'Quill VPN',sub:'<span class="rev">detomorP</span>',body:'Browse privately on every device. 3 months free.',href:adv('quill-vpn'),title:'Get Quill VPN',domain:'quill-vpn.test',img:'Quill'},
+{gt:'ad',name:'ad-meta-line-promoted',who:'Harrow Tools',sub:'harrowtools · Promoted',body:'The cordless drill that tradespeople actually recommend.',href:adv('harrow-tools'),title:'Save £40 this week',domain:'harrow-tools.test',img:'Harrow'},
+{gt:'neg',name:'organic-reshare-quote',who:'Sam Okoro',sub:'@samokoro · 8h',body:'Reposting because everyone should see this. <blockquote style="margin:6px 0;border-left:3px solid #ccd;padding-left:8px">“Promoted to head chef today. Ten years of early mornings.” — @chef_lena</blockquote>'},
+{gt:'ad',name:'ad-svg-text-label',who:'Bramble Books',sub:'<svg width="64" height="14" role="img"><text x="0" y="11" font-size="11" fill="#667">Sponsored</text></svg>',body:'Your next favourite novel, chosen by booksellers. First box £5.',href:adv('bramble-books'),title:'Start your subscription',domain:'bramble-books.test',img:'Bramble'},
+{gt:'ad',name:'ad-japanese',who:'さくらモバイル',sub:'プロモーション',body:'月額980円から。乗り換えで最大2万円分ポイント還元。',href:adv('sakura-mobile'),title:'今すぐ申し込む',domain:'sakura-mobile.test',img:'Sakura'},
+{gt:'neg',name:'organic-video',who:'Marta Ruiz',sub:'@martar · 9h',body:'The murmuration over the pier tonight.',img:'starlings',alt:'starlings at dusk'},
+{gt:'neg',name:'organic-brand-account-followed',who:'Kestrel Running',sub:'@kestrelrun · 10h',body:'Thanks to everyone who came to the Saturday social run. Same time next week!',img:'run club'},
+{gt:'ad',name:'ad-sr-only-label',who:'Halcyon Insurance',sub:'<span class="sr">Sponsored</span>@halcyon',body:'Car insurance that rewards safe drivers. Get a quote.',href:adv('halcyon-insurance'),title:'Get a quote in 2 minutes',domain:'halcyon-insurance.test',img:'Halcyon'},
+];
+document.getElementById('feed').innerHTML=posts.map(post).join('');
+</script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Night ferry to Tallinn, full crossing · Reelhouse</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#0f0f10;color:#f1f1f1}
+.top{padding:12px 22px;font-size:20px;border-bottom:1px solid #2a2a2d}
+.cols{display:grid;grid-template-columns:1fr 340px;gap:24px;max-width:1280px;margin:0 auto;padding:20px}
+.pw{position:relative;background:#000;border-radius:10px;overflow:hidden}
+.pw canvas,.pw video,.pw iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.adui{position:absolute;left:12px;bottom:54px;display:flex;gap:8px;align-items:center;font-size:13px}
+.pill{background:#f5c518;color:#000;font-weight:700;border-radius:3px;padding:1px 6px}
+.adui a{color:#fff}
+.skip{position:absolute;right:12px;bottom:54px;background:#000a;color:#fff;border:1px solid #fff8;padding:8px 14px}
+.ctl{position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(transparent,#000c);display:flex;gap:12px;align-items:center;padding:0 12px}
+.adinfo{padding:10px 14px;background:#1b1b1e;font-size:14px;display:flex;gap:8px;align-items:center}.adinfo a{color:#8ab4f8}
+.over{position:absolute;left:12px;top:12px;background:#000a;padding:4px 8px;border-radius:4px;font-size:13px}
+h1{font-size:21px;margin:14px 0 4px}.desc{color:#b8b8bd}
+.up a{display:grid;grid-template-columns:150px 1fr;gap:10px;color:#f1f1f1;text-decoration:none;margin-bottom:10px;font-size:14px}
+.pod{background:#1b1b1e;border-radius:10px;padding:14px;display:grid;grid-template-columns:48px 1fr;gap:6px 12px;align-items:center}.pod canvas{width:100%;height:64px;aspect-ratio:auto;background:#111}
+.chap{justify-self:start;font-size:12px;background:#f5c518;color:#000;border-radius:3px;padding:0 6px;font-weight:700}
+</style></head><body>
+<div class="top">Reelhouse</div>
+<div class="cols"><main><div id="slot"></div><h1>Night ferry to Tallinn, full crossing</h1><div class="desc">Recorded on deck 9 in February. 2 hours 31 minutes, no commentary. Chapters in the description.</div></main>
+<aside class="up" id="up"></aside></div>
+<script>
+const p = new URLSearchParams(location.search).get('p') || '1';
+const port = location.port;
+const slot = document.getElementById('slot');
+const draw = (c) => { const g = c.getContext('2d'); let t = 0; setInterval(() => { t++; g.fillStyle = 'hsl(' + (t * 4 % 360) + ' 35% 18%)'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.font = '20px sans-serif'; g.fillText('frame ' + t, 20, c.height - 20); }, 200); };
+const ctl = '<div class="ctl"><button aria-label="Pause">⏸</button><span>0:07 / 0:30</span></div>';
+const tiny = 'data:video/mp4;base64,';
+const H = {
+  // 1 canvas player, its ad interface drawn over the picture
+  1: () => { slot.innerHTML = `<div class="pw" id="player"><canvas width="854" height="480"></canvas><div class="adui"><span class="pill">Ad</span><span>1 of 2 · 0:15</span><a href="https://tyresmith-shop.example/winter">Visit advertiser</a></div><button class="skip">Skip Ad</button>${ctl}</div>`; draw(slot.querySelector('canvas')); },
+  // 2 canvas player, ad information in a bar under the picture
+  2: () => { slot.innerHTML = `<div id="player"><div class="pw"><canvas width="854" height="480"></canvas>${ctl}</div><div class="adinfo"><span class="pill">Sponsored</span><a href="https://tyresmith-shop.example/winter">tyresmith-shop.example</a><span>Your video will play after this message</span></div></div>`; draw(slot.querySelector('canvas')); },
+  // 3 custom element, open shadow root, <video> and badge inside it
+  3: () => { customElements.define('clip-view', class extends HTMLElement { connectedCallback() { const s = this.attachShadow({ mode: 'open' }); s.innerHTML = `<style>:host{display:block;position:relative;background:#000;border-radius:10px;overflow:hidden}video{display:block;width:100%;aspect-ratio:16/9}.b{position:absolute;left:12px;top:12px;background:#f5c518;color:#000;font:700 13px system-ui;border-radius:3px;padding:1px 6px}.s{position:absolute;right:12px;bottom:54px;background:#000a;color:#fff;border:1px solid #fff8;padding:8px 14px}</style><video muted playsinline></video><span class="b">Ad</span><button class="s">Skip Ad</button>`; } }); slot.innerHTML = '<clip-view id="player"></clip-view>'; },
+  // 4 custom element, CLOSED shadow root with a canvas; the ad badge is in the page, over it
+  4: () => { customElements.define('stream-box', class extends HTMLElement { connectedCallback() { const s = this.attachShadow({ mode: 'closed' }); s.innerHTML = '<style>:host{display:block}canvas{display:block;width:100%;aspect-ratio:16/9;background:#000}</style><canvas width="854" height="480"></canvas>'; draw(s.querySelector('canvas')); } }); slot.innerHTML = `<div class="pw" id="player"><stream-box></stream-box><div class="over"><span class="pill">Advertisement</span> 0:12</div>${ctl}</div>`; },
+  // 5 the site's own player in a frame (no title, no allowfullscreen), ad bar over it in the page
+  5: () => { slot.innerHTML = `<div class="pw" id="player"><iframe src="/playerdoc?n=5" scrolling="no"></iframe><div class="adui"><span class="pill">Ad</span><span>1 of 2</span></div></div>`; },
+  // 6 a player frame from the site's video host (another site), untitled, ad bar over it in the page
+  6: () => { slot.innerHTML = `<div class="pw" id="player"><iframe src="http://reelhouse-stream.test:${port}/playerdoc?ad=1" allow="autoplay; encrypted-media" scrolling="no"></iframe><div class="adui"><span class="pill">Ad</span><span>1 of 2 · 0:15</span></div></div>`; },
+  // 7 audio: a podcast bar drawn on a canvas (Web Audio, no <audio> element), with a chapter marker
+  7: () => { slot.innerHTML = `<div class="pod" id="player"><button aria-label="Pause" style="width:48px;height:48px;border-radius:50%">⏸</button><div><span class="chap">Advertisement</span> <span>0:30 left · Episode 41: The pilot’s last season</span><canvas width="700" height="64"></canvas></div></div>`; draw(slot.querySelector('canvas')); },
+  // 8 control: a plain <video> with an ad badge over it
+  8: () => { slot.innerHTML = `<div class="pw" id="player"><video muted playsinline></video><div class="adui"><span class="pill">Ad</span><span>1 of 2 · 0:15</span><a href="https://tyresmith-shop.example/winter">Visit advertiser</a></div><button class="skip">Skip Ad</button>${ctl}</div>`; },
+  // 9 a player frame from another site with a title and allowfullscreen, ad bar over it
+  9: () => { slot.innerHTML = `<div class="pw" id="player"><iframe src="http://reelhouse-stream.test:${port}/playerdoc?ad=1" title="Video player" allowfullscreen scrolling="no"></iframe><div class="adui"><span class="pill">Ad</span><span>1 of 2 · 0:15</span></div></div>`; },
+  // 10 canvas player; the "Ad" badge sits in a header strip above the picture
+  10: () => { slot.innerHTML = `<div id="player"><div class="adinfo"><span class="pill">Ad</span><span>Video will resume in 0:12</span><a href="https://kettle-and-co.example/?src=reelhouse">kettle-and-co.example</a></div><div class="pw"><canvas width="854" height="480"></canvas>${ctl}</div></div>`; draw(slot.querySelector('canvas')); },
+};
+(H[p] || H[1])();
+document.getElementById('up').innerHTML = ['Hurtigruten, Bergen to Kirkenes', 'Cab ride: Flåm railway', 'Rain on a tin roof, 10 hours', 'Canal boat through 21 locks', 'Tram 28, Lisbon, full line'].map((t, k) => `<a href="/reelhouse/watch/${880 + k}"><img src="/img?w=150&h=84&t=${encodeURIComponent(t.split(',')[0])}" width="150" height="84" alt=""><span>${t}</span></a>`).join('');
+window.__report = () => { const pl = document.getElementById('player'); const hid = (e) => !!e.closest('[data-winnow="hide"],[data-winnow="hold"]'); const inner = [...pl.querySelectorAll('[data-winnow="hide"],[data-winnow="hold"]')].map((e) => e.tagName.toLowerCase() + '.' + e.className); const r = pl.getBoundingClientRect(); return { playerHidden: hid(pl), partsHidden: inner, box: [Math.round(r.width), Math.round(r.height)] }; };
+</script></body></html>

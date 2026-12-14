@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pinecone</title>
+<style>body{font:15px/1.5 system-ui;margin:0}nav.tabs{display:flex;gap:6px;padding:10px 20px;border-bottom:1px solid #ccc;position:sticky;top:0;background:#fff;z-index:9}nav.tabs a{padding:6px 12px;border-radius:6px;text-decoration:none;color:#234}nav.tabs a.on{background:#234;color:#fff}
+#view{max-width:820px;margin:0 auto;padding:18px}.tile{border:1px solid #ccd;border-radius:10px;padding:12px;margin-bottom:12px;display:grid;grid-template-columns:140px 1fr;gap:12px}.slot{margin:16px 0;min-height:60px}.note{font-size:11px;color:#888}
+</style></head><body>
+<nav class="tabs"><a href="/app/discover" data-r="discover">Discover</a><a href="/app/story" data-r="story">Story</a><a href="/app/account" data-r="account">Account</a><a href="/app/discover2" data-r="discover2">Discover (page 2)</a></nav>
+<div id="view"><div id="list"></div><div class="slot" id="slotA"></div><div id="more"></div></div>
+<script>
+const P='{{PORT}}';
+const tile=(gt,name,t,body,href,lab)=>`<div class="tile" gt="${gt}" x-name="${name}"><a href="${href}"><img src="/img?w=140&h=90&t=${encodeURIComponent(t)}" width="140" height="90" alt=""></a><div>${lab?`<div class="note">${lab}</div>`:''}<a href="${href}"><strong>${t}</strong></a><p style="margin:4px 0">${body}</p></div></div>`;
+const R={
+ discover(){ list.innerHTML=tile('neg','d-organic-1','Ten quiet beaches','Our editors pick the coves worth the walk.','/app/story?id=1')+tile('ad','d-sponsored-1','Fly to Faro from £29','Book by Friday with Tern Airlines.','http://www.tern-airlines.test:'+P+'/go','Sponsored')+tile('neg','d-organic-2','How to pack for four seasons','One bag, twelve days, no regrets.','/app/story?id=2')+tile('neg','d-organic-3','The sleeper train returns','Paris to Vienna overnight is back.','/app/story?id=3');
+   slotA.setAttribute('gt','ad'); slotA.setAttribute('x-name','d-slot-iframe'); slotA.innerHTML='<div class="note">Advertisement</div><iframe src="http://px.admesh-serving.test:'+P+'/frame?t=Slot+A+ad&bg=%23622" width="728" height="90" frameborder="0" scrolling="no"></iframe>'; more.innerHTML=''; },
+ story(){ list.innerHTML='<h1>The sleeper train returns</h1><p gt="neg" x-name="s-para-1">After a nine-year gap the overnight service between Paris and Vienna is running again, three times a week, with new couchettes and a dining car that serves until midnight.</p>';
+   // the SAME slot element is reused for editorial content on this route
+   slotA.setAttribute('gt','neg'); slotA.setAttribute('x-name','s-reused-slot-hero'); slotA.innerHTML='<img src="/img?w=728&h=300&t=Night+train+at+Gare+de+l%27Est" width="728" height="300" alt="Night train at Gare de l\'Est"><div class="note">Photograph: Pinecone</div>';
+   more.innerHTML='<p gt="neg" x-name="s-para-2">Tickets start at €49 for a seat and €129 for a bed in a four-berth compartment. We rode the first departure.</p>'+tile('ad','s-sponsored-inline','Interrail passes: 25% off','One pass, 33 countries. Sale ends Sunday.','http://www.railpass-europe.test:'+P+'/go','Paid partnership')+'<p gt="neg" x-name="s-para-3">The train leaves Gare de l\'Est at 19:12 and arrives in Vienna at 10:05 the next morning, which is still slower than it was in 1989.</p>'; },
+ account(){ list.innerHTML='<h1>Your account</h1><form gt="neg" x-name="a-form"><p><label>Display name <input value="Ross"></label></p><p><label>Email <input type="email"></label></p><p><label><input type="checkbox" checked> Show sponsored posts relevant to me</label></p><button>Save</button></form>'; slotA.removeAttribute('gt'); slotA.innerHTML=''; more.innerHTML='<div gt="neg" x-name="a-upgrade-own-promo" class="tile"><img src="/img?w=140&h=90&t=Plus" width="140" height="90" alt=""><div><strong>Pinecone Plus</strong><p style="margin:4px 0">Offline maps and no sponsored posts. £2.99 a month.</p><a href="/app/plus">Upgrade now</a></div></div>'; },
+ discover2(){ list.innerHTML=tile('neg','d2-organic-1','A weekend in Ghent','Canals, frites and a very large altarpiece.','/app/story?id=4')+tile('neg','d2-organic-2','Slow boats of the Mekong','Two days downstream from Huay Xai.','/app/story?id=5')+tile('ad','d2-sponsored-pseudo','Travel money without the fees','Order your Pebble card today.','http://www.pebble-bank.test:'+P+'/go','<span class="pz"></span>')+tile('neg','d2-organic-3','Hut to hut in the Dolomites','Seven days, six rifugi.','/app/story?id=6');
+   slotA.removeAttribute('gt'); slotA.innerHTML=''; more.innerHTML=''; }
+};
+const st=document.createElement('style'); st.textContent='.pz::after{content:"Sponsored"}'; document.head.append(st);
+function go(r,push){ if(push) history.pushState({r},'', '/app/'+r); for(const a of document.querySelectorAll('nav.tabs a')) a.classList.toggle('on',a.dataset.r===r); R[r](); document.title='Pinecone – '+r; window.scrollTo(0,0); }
+document.querySelector('nav.tabs').addEventListener('click',e=>{const a=e.target.closest('a'); if(!a) return; e.preventDefault(); go(a.dataset.r,true);});
+addEventListener('popstate',e=>go((e.state&&e.state.r)||'discover',false));
+window.__go=go; go((location.pathname.split('/')[2])||'discover',false);
+</script></body></html>

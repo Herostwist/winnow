@@ -1,0 +1,11 @@
+{
+  "about": "Adversarial pages written by an independent code reviewer in round 1 (not by the developer who tunes Winnow). They are now KNOWN pages, used as a regression set and reported separately from the developer's own fixtures. Ground truth is in gt attributes (ad / neg). Hosts are real-looking names; tests resolve every host to 127.0.0.1.",
+  "pages": [
+    { "name": "tp-article", "host": "www.fernpost.com", "file": "thirdparty/article.html" },
+    { "name": "tp-feed", "host": "loopline.social", "file": "thirdparty/feed.html" },
+    { "name": "tp-shop", "host": "www.gearhaus.co.uk", "file": "thirdparty/shop.html" },
+    { "name": "tp-links0", "host": "linkboard.example.org", "file": "thirdparty/links0.html" },
+    { "name": "tp-links1", "host": "linkboard.example.org", "file": "thirdparty/links1.html" },
+    { "name": "tp-links2", "host": "linkboard.example.org", "file": "thirdparty/links2.html" }
+  ]
+}

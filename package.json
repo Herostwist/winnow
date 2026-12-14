@@ -1,0 +1,44 @@
+{
+  "name": "winnow",
+  "version": "0.2.0",
+  "description": "Winnow uses on-device machine learning to hide ads in Chromium browsers without filter lists or cloud services.",
+  "homepage": "https://github.com/Herostwist/winnow",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Herostwist/winnow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Herostwist/winnow/issues"
+  },
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "icons": "node scripts/icons.mjs",
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && node --test --experimental-strip-types \"tests/unit/**/*.test.ts\"",
+    "e2e": "node scripts/build.mjs && playwright test",
+    "eval": "node scripts/build.mjs && node scripts/eval.mjs",
+    "fixtures": "node fixtures/server.mjs",
+    "mock-server": "node scripts/mock-server.mjs",
+    "audit": "node scripts/build.mjs && node scripts/audit.mjs",
+    "perf": "node scripts/build.mjs && node scripts/perf.mjs",
+    "labelled": "node scripts/build.mjs && node scripts/labelled.mjs",
+    "control": "node scripts/control.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "@playwright/test": "^1.65.2",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "onnxruntime-web": "1.30.0",
+    "typescript": "^7.0.2"
+  }
+}

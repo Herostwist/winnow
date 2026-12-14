@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Winnow</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="onboarding">
+  <main class="ob">
+    <div class="hero">
+      <img src="icons/icon.svg" alt="" width="56" height="56">
+      <div>
+        <h1>Welcome to Winnow</h1>
+        <p>Winnow hides ads as you browse. Its built-in model checks pages in your browser without sending them to a server or using filter lists.</p>
+      </div>
+    </div>
+
+    <div class="notice ok" id="ob-ready">
+      <div><strong>Winnow is ready.</strong>It can miss ads, especially unlabelled banners. To hide one, open Winnow’s popup, choose <em>Hide something Winnow missed</em> and click the ad. Winnow hides it on that site for 180 days.</div>
+    </div>
+
+    <ol class="steps">
+      <li class="card step" id="step-mode">
+        <h2>Choose when it runs</h2>
+        <p id="ob-mode-now">Winnow is already running in Automatic mode, on every page you open unless the site is paused or your browser restricts access.</p>
+        <fieldset class="radio-cards" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Mode</legend>
+          <label class="radio-card"><input type="radio" name="ob-mode" value="manual"><strong>Manual</strong><span>To scan, click Winnow’s toolbar button, then <em>Hide ads on this page</em><span id="ob-key-hint"> (or press <kbd class="ob-shortcut">⌥⇧W</kbd>)</span>. Saved hides and automatic site rules still apply.</span></label>
+          <label class="radio-card"><input type="radio" name="ob-mode" value="auto" checked><strong>Automatic (recommended)</strong><span>Winnow checks pages as they load and watches for new ads. Some ads may appear briefly. Paused sites are skipped.</span></label>
+        </fieldset>
+      </li>
+
+      <li class="card step" id="step-try">
+        <h2>Try it</h2>
+        <p>Pin Winnow to your toolbar so you can see its badge, which counts the ads hidden on the page:</p>
+        <div class="pin-block">
+        <ul class="small pin-routes pin-here" id="pin-here">
+          <li><strong>Chrome, Brave:</strong> the puzzle-piece (Extensions) button → the pin next to Winnow.</li>
+          <li><strong>Dia:</strong> in the macOS menu bar, <em>Extensions → Pin Extensions…</em>, tick Winnow, then <em>Save</em>. (<em>Extensions → Manage Extensions…</em> opens the extensions page.)</li>
+        </ul>
+        <details class="small pin-other" id="pin-other" hidden>
+          <summary>Using a different browser?</summary>
+          <ul class="pin-routes" id="pin-other-list"></ul>
+        </details>
+        </div>
+        <p>Then open a site with ads.</p>
+        <ul class="small">
+          <li><strong>Something hidden that shouldn’t be?</strong> Winnow’s popup (its toolbar button) → <em>Show hidden items</em> → <em>Not an ad</em>. Winnow remembers that for the site.</li>
+          <li><strong>An ad it missed?</strong> Choose <em>Hide something Winnow missed</em>. Check the outline before you click. Use <em>Undo</em> to put it back.</li>
+          <li><strong>Want to see before it hides?</strong> Turn on <em>Highlight only</em> in Settings to outline ads instead.</li>
+        </ul>
+        <p class="small muted">Winnow hides ads on the page. Ad and tracking requests still happen, so keep your browser’s tracking protection on.</p>
+        <div class="conn-result" id="ob-finish" aria-live="polite"></div>
+        <div class="row">
+          <button class="btn primary" type="button" id="ob-done">Finish</button>
+          <button class="btn ghost" type="button" id="ob-settings">Open all settings</button>
+        </div>
+      </li>
+    </ol>
+
+    <details class="card step" id="ob-advanced">
+      <summary><strong>Advanced: use a model server on this computer</strong> <span class="muted small">— optional</span></summary>
+      <p class="small muted">If you already run a local language model (oMLX, LM Studio, Ollama, llama.cpp), Winnow can use it instead of the built-in model. It is slower (about a second per page part) and, with a small model, less accurate than the built-in one; it is not needed.</p>
+      <ol class="steps">
+      <li class="card step" id="step-server">
+        <h2 id="server">Start a local model server</h2>
+        <p>Winnow needs an OpenAI-compatible server on this computer. Pick the one you have — or install one — and load a small instruction model. A 4B-parameter model is a good start; larger ones are more accurate but slower.</p>
+        <div class="tabs" role="tablist" aria-label="Model servers">
+          <button role="tab" id="tab-omlx" aria-controls="panel-omlx" aria-selected="true">oMLX</button>
+          <button role="tab" id="tab-lmstudio" aria-controls="panel-lmstudio" aria-selected="false" tabindex="-1">LM Studio</button>
+          <button role="tab" id="tab-ollama" aria-controls="panel-ollama" aria-selected="false" tabindex="-1">Ollama</button>
+          <button role="tab" id="tab-llamacpp" aria-controls="panel-llamacpp" aria-selected="false" tabindex="-1">llama.cpp</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-omlx" aria-labelledby="tab-omlx">
+          <ol>
+            <li>Install oMLX and open it; it serves on <code>http://127.0.0.1:8000/v1</code>.</li>
+            <li>Download a small model in its model manager, e.g. <code>mlx-community/Qwen3.5-4B-4bit</code>.</li>
+            <li>If you turned on API-key auth, copy the key from oMLX’s settings — you’ll paste it below.</li>
+          </ol>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-lmstudio" aria-labelledby="tab-lmstudio" hidden>
+          <ol>
+            <li>Install LM Studio, download a small instruct model (search “Qwen3 4B”).</li>
+            <li>Open the <strong>Developer</strong> tab and start the server. It listens on <code>http://127.0.0.1:1234/v1</code>.</li>
+          </ol>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-ollama" aria-labelledby="tab-ollama" hidden>
+          <pre class="cmd">ollama pull qwen3:4b
+ollama serve</pre>
+          <p>Ollama’s OpenAI-compatible address is <code>http://127.0.0.1:11434/v1</code>.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-llamacpp" aria-labelledby="tab-llamacpp" hidden>
+          <pre class="cmd">llama-server -hf Qwen/Qwen3-4B-GGUF:Q4_K_M --port 8080 --jinja</pre>
+          <p>The address is <code>http://127.0.0.1:8080/v1</code>.</p>
+        </div>
+      </li>
+
+      <li class="card step" id="step-connect">
+        <h2>Connect Winnow to it</h2>
+        <div class="field">
+          <label for="ob-url">Server address</label>
+          <div class="row">
+            <input class="grow" type="url" id="ob-url" spellcheck="false" placeholder="http://127.0.0.1:8000/v1">
+            <button class="btn" type="button" id="ob-detect">Find models</button>
+          </div>
+          <div class="chips" id="ob-presets" aria-label="Common addresses"></div>
+        </div>
+        <div class="field">
+          <label for="ob-key">API key <span class="muted" style="font-weight:400">(only if your server needs one)</span></label>
+          <input type="password" id="ob-key" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="ob-model">Model</label>
+          <select id="ob-model" disabled><option value="">Press “Find models” first</option></select>
+        </div>
+        <div class="row">
+          <button class="btn primary" type="button" id="ob-test" disabled>Test it</button>
+          <div class="grow conn-result" id="ob-result" aria-live="polite"></div>
+        </div>
+        <details id="ob-trouble">
+          <summary class="small"><strong>Not working?</strong></summary>
+          <div class="prose small" style="margin-top:8px">
+            <ul>
+              <li><strong>Server unreachable</strong> — the server isn’t running, or the address/port is different. Check the address shown in the server app.</li>
+              <li><strong>Authentication failed</strong> — the server wants an API key, or the key is wrong.</li>
+              <li><strong>Model missing</strong> — the chosen model isn’t loaded or downloaded on the server.</li>
+              <li><strong>Timed out</strong> — the model is still loading into memory. Wait a minute and test again.</li>
+            </ul>
+            <p>Until a server answers, Winnow keeps using the built-in model.</p>
+          </div>
+        </details>
+        <div class="row" id="ob-use" hidden style="margin-top:12px">
+          <button class="btn" type="button" id="ob-use-server">Use the server for everything</button>
+        </div>
+      </li>
+      </ol>
+    </details>
+  </main>
+  <script src="onboarding.js"></script>
+</body>
+</html>

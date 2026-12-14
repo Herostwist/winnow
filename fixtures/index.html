@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Winnow fixtures</title><link rel="stylesheet" href="/assets/site.css"></head>
+<body class="sans" style="padding:30px">
+<h1>Winnow fixture sites</h1>
+<p>Synthetic pages with labelled ground truth (<code>gt="ad"</code> / <code>gt="neg"</code>). The extension never reads these attributes.</p>
+<p>Open with the hosts below (all <code>*.test</code> names must resolve to 127.0.0.1, e.g. Chromium flag <code>--host-resolver-rules="MAP *.test 127.0.0.1"</code>).</p>
+<ul>
+  <li><a href="http://dailyherald.test:{{PORT}}/news.html">News article</a> — dailyherald.test</li>
+  <li><a href="http://pebbleblog.test:{{PORT}}/blog.html">Blog post</a> — pebbleblog.test</li>
+  <li><a href="http://findit.test:{{PORT}}/search.html">Search results</a> — findit.test</li>
+  <li><a href="http://chatterbox.test:{{PORT}}/feed.html">Social feed (infinite scroll)</a> — chatterbox.test</li>
+  <li><a href="http://marketsquare.test:{{PORT}}/shop.html">Shopping listing</a> — marketsquare.test</li>
+  <li><a href="http://streamline.test:{{PORT}}/video.html">Video page</a> — streamline.test</li>
+  <li><a href="http://tidewater.test:{{PORT}}/spa.html">SPA with client-side navigation</a> — tidewater.test</li>
+</ul>
+<h2>Held-out pages</h2>
+<p>Written after tuning; used to check the eval numbers aren't just memorised.</p>
+<ul>
+  <li><a href="http://saltandember.test:{{PORT}}/heldout/recipe.html">Recipe page</a></li>
+  <li><a href="http://tinkerboard.test:{{PORT}}/heldout/forum.html">Forum thread</a></li>
+  <li><a href="http://tageblatt.test:{{PORT}}/heldout/tageblatt.html">German news article</a></li>
+  <li><a href="http://quietnews.test:{{PORT}}/heldout/injection.html">Prompt-injection attempts</a></li>
+</ul>
+</body>
+</html>

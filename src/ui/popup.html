@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winnow</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header>
+    <img src="icons/icon-48.png" alt="" width="24" height="24">
+    <div class="title">
+      <h1>Winnow</h1>
+      <div class="host" id="host">—</div>
+    </div>
+    <button class="icon-btn" id="open-settings" type="button" aria-label="Open settings" title="Settings"></button>
+  </header>
+  <main>
+    <section class="card notice" id="popup-rule" aria-labelledby="popup-rule-text" hidden>
+      <p id="popup-rule-text">You hid a pop-up on this site.</p>
+      <div class="row"><button class="btn sm" id="popup-show" type="button" title="Show for this visit and keep the rule">Show it again</button><button class="btn sm" id="popup-remove" type="button" title="Show now and on future visits">Remove rule</button></div>
+    </section>
+    <section class="card notice" id="migrated" hidden>
+      <p><strong>New: a built-in model.</strong> Your server (<span id="migrated-model"></span>) is kept in <button class="inline-link" id="migrated-settings" type="button">Model settings</button>.</p>
+      <button class="btn sm" id="migrated-ok" type="button">Got it</button>
+    </section>
+    <!-- Not a live region itself: it changes on every progress tick of a slow scan. #announce
+         below speaks only when the state changes (popup.ts setStatus). -->
+    <section class="card status idle" id="status">
+      <div class="headline" id="headline">Loading…</div>
+      <div class="detail" id="detail"></div>
+      <div class="fix" id="fix-text"></div>
+    </section>
+    <div class="sr-only" id="announce" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="actions">
+      <div class="run-row"><button class="btn primary lg block" id="run" type="button"></button><span class="shortcut" id="shortcut" hidden></span></div>
+      <button class="btn block" id="reveal" type="button" aria-pressed="false" hidden></button>
+      <button class="btn block quiet" id="pick" type="button" hidden>Hide something Winnow missed…</button>
+      <button class="btn block" id="fix" type="button" hidden>Open model settings</button>
+    </div>
+
+    <section class="card site-card" aria-labelledby="site-h">
+      <div class="section">
+        <h2 id="site-h">This site</h2>
+        <div class="line">
+          <div class="label"><span id="site-mode">—</span><small id="site-rule"></small></div>
+          <button class="btn sm" id="site-toggle" type="button"></button>
+        </div>
+        <div class="line" id="always-line">
+          <div class="label"><span>Run automatically here</span><small id="always-hint">Even in manual mode</small></div>
+          <label class="switch"><input type="checkbox" role="switch" id="always" aria-describedby="always-hint" aria-label="Run automatically on this site"><span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card mode-card" aria-labelledby="mode-h">
+      <div class="section">
+        <div class="line">
+          <h2 id="mode-h">Mode</h2>
+          <div class="segmented" role="radiogroup" aria-labelledby="mode-h">
+            <label><input type="radio" name="mode" value="manual"><span>Manual</span></label>
+            <label><input type="radio" name="mode" value="auto"><span>Automatic</span></label>
+          </div>
+        </div>
+        <p class="small muted" id="mode-help"></p>
+      </div>
+    </section>
+
+    <div class="card debug" id="debug" hidden></div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

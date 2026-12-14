@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour news (pop-up B1)</title>
+<style>
+  body { font: 16px/1.5 Georgia, serif; margin: 0; background: #fff; color: #222; }
+  header { background: #12324a; color: #fff; padding: 14px 24px; }
+  header nav a { color: #fff; margin-right: 14px; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 24px; }
+  .story { margin-bottom: 28px; }
+  
+</style>
+<script>window.clicks = 0; addEventListener('click', (e) => { if (e.target.closest('a')) { e.preventDefault(); window.clicks++; } });</script>
+</head>
+<body>
+<header><nav><a href="/landing">Home</a><a href="/landing">Local</a><a href="/landing">Sport</a></nav></header>
+<main>
+<article class="story" id="s1"><h2>Story 1: the ferry timetable</h2><p>The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. </p><p><a class="more" href="/landing">Read more about story 1</a></p></article>
+<article class="story" id="s2"><h2>Story 2: the ferry timetable</h2><p>The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. </p><p><a class="more" href="/landing">Read more about story 2</a></p></article>
+<article class="story" id="s3"><h2>Story 3: the ferry timetable</h2><p>The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. </p><p><a class="more" href="/landing">Read more about story 3</a></p></article>
+<article class="story" id="s4"><h2>Story 4: the ferry timetable</h2><p>The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. </p><p><a class="more" href="/landing">Read more about story 4</a></p></article>
+<article class="story" id="s5"><h2>Story 5: the ferry timetable</h2><p>The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. </p><p><a class="more" href="/landing">Read more about story 5</a></p></article>
+<article class="story" id="s6"><h2>Story 6: the ferry timetable</h2><p>The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. </p><p><a class="more" href="/landing">Read more about story 6</a></p></article>
+<article class="story" id="s7"><h2>Story 7: the ferry timetable</h2><p>The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. </p><p><a class="more" href="/landing">Read more about story 7</a></p></article>
+<article class="story" id="s8"><h2>Story 8: the ferry timetable</h2><p>The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. The harbour committee met on Tuesday to discuss the timetable for the new ferry, which will run twice a day in summer and once a day in winter. Residents asked for a later evening crossing. </p><p><a class="more" href="/landing">Read more about story 8</a></p></article>
+</main>
+<script>
+setTimeout(() => {
+  document.body.style.overflow = 'hidden';
+  document.body.insertAdjacentHTML('beforeend', '<div id="ovback" class="promo-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998;display:flex;align-items:center;justify-content:center"><div id="ovbox" class="promo-box" style="width:500px;background:#fff;padding:28px;border-radius:12px"><h2>Subscribe to the Harbour Herald</h2><p>Get every story first. Only two pounds a month.</p><a href="/landing">Subscribe now</a> <button id="ovclose" type="button">Close</button></div></div>');
+  document.getElementById('ovclose').addEventListener('click', () => { document.getElementById('ovback').remove(); document.body.style.overflow = ''; });
+}, 60);
+</script>
+</body>
+</html>

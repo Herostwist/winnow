@@ -1,0 +1,89 @@
+{
+ "note": "Shipped: round 4, with the off-state offset removed so the off disc is a true circle.",
+ "colors": {
+  "tile": "#22604a",
+  "kept": "#f7f0dc",
+  "chaff": "#eaa92b"
+ },
+ "off": {
+  "tile": "#565656",
+  "kept": "#f4f4f4",
+  "chaff": "#8f8f8f"
+ },
+ "master": {
+  "r": 39,
+  "normalDeg": 21,
+  "ratio": 1.75,
+  "gap": 10,
+  "slide": 20,
+  "push": 0,
+  "spin": 0,
+  "round": 1.5,
+  "tile": {
+   "inset": 0,
+   "rx": 28
+  },
+  "center": "bbox",
+  "nudge": [
+   1,
+   0.8
+  ]
+ },
+ "small": {
+  "r": 42,
+  "normalDeg": 21,
+  "ratio": 1.75,
+  "gap": 17,
+  "slide": 19,
+  "push": 0,
+  "spin": 0,
+  "round": 1.5,
+  "tile": {
+   "inset": 0,
+   "rx": 28
+  },
+  "center": "bbox",
+  "nudge": [
+   1,
+   0.8
+  ]
+ },
+ "offMaster": {
+  "r": 39,
+  "normalDeg": 21,
+  "ratio": 1.75,
+  "gap": 6,
+  "slide": 0,
+  "push": 0,
+  "spin": 0,
+  "round": 1.5,
+  "tile": {
+   "inset": 0,
+   "rx": 28
+  },
+  "center": "bbox",
+  "nudge": [
+   0,
+   0
+  ]
+ },
+ "offSmall": {
+  "r": 42,
+  "normalDeg": 21,
+  "ratio": 1.75,
+  "gap": 10,
+  "slide": 0,
+  "push": 0,
+  "spin": 0,
+  "round": 1.5,
+  "tile": {
+   "inset": 0,
+   "rx": 28
+  },
+  "center": "bbox",
+  "nudge": [
+   0,
+   0
+  ]
+ }
+}

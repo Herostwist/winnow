@@ -1,0 +1,9 @@
+[project]
+name = "winnow-reader"
+version = "0.0.1"
+requires-python = ">=3.12,<3.13"
+# Round 7 reader: fine-tuning a small multilingual encoder and exporting it to ONNX.
+dependencies = ["numpy>=2", "torch>=2.4", "transformers>=4.46", "tokenizers>=0.20", "onnx>=1.17", "onnxruntime>=1.20", "sentencepiece>=0.2", "protobuf>=5", "scikit-learn>=1.5", "huggingface_hub>=0.26", "onnxscript>=0.1"]
+
+[tool.uv]
+package = false

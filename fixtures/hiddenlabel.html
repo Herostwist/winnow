@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hidden labels — Winnow fixtures</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #f3f4f2; color: #222; }
+  main { max-width: 980px; margin: 0 auto; background: #fff; padding: 16px 20px; }
+  .row { display: flex; gap: 14px; list-style: none; padding: 0; }
+  .row li { width: 216px; }
+  .row a { color: inherit; text-decoration: none; display: block; }
+  .tag { display: none; font-weight: 700; }
+  .card { display: flex; gap: 12px; border: 1px solid #ddd; border-radius: 8px; padding: 10px; margin: 18px 0; width: 600px; }
+  .lab { font-size: 11px; text-transform: uppercase; color: #777; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Videos</h1>
+  <p>A site's own video row. The card template carries a "Sponsored" tag that is display:none
+  on every card (audit: PC Gamer). Nobody can see it, so it discloses nothing.</p>
+  <ul class="row" id="videos">
+    <li gt="neg" gt-name="video-1"><a href="#v1"><img src="/img/216x122/Clips.svg" width="216" height="122" alt=""><div>Hosts judge your best clips of the week<span class="tag">Sponsored</span></div></a></li>
+    <li gt="neg" gt-name="video-2"><a href="#v2"><img src="/img/216x122/Pads.svg" width="216" height="122" alt=""><div>Can a cheap controller compete with an expensive one?<span class="tag">Sponsored</span></div></a></li>
+    <li gt="neg" gt-name="video-3"><a href="#v3"><img src="/img/216x122/Preview.svg" width="216" height="122" alt=""><div>Strategy sequel preview: everything we hoped for<span class="tag">Sponsored</span></div></a></li>
+    <li gt="neg" gt-name="video-4"><a href="#v4"><img src="/img/216x122/Laptop.svg" width="216" height="122" alt=""><div>Should gamers care about the new laptop chip?<span class="tag">Sponsored</span></div></a></li>
+  </ul>
+  <p>Article text continues here. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+  <div class="card" gt="ad" gt-name="visible-sponsored">
+    <img src="/img/120x80/Shoes.svg" width="120" height="80" alt="">
+    <div><div class="lab">Sponsored</div><a href="http://shoeshop.test:{{PORT}}/sale?utm_source=native">Winter running shoes, 40% off this week only</a><p>Free delivery on every order.</p></div>
+  </div>
+</main>
+</body>
+</html>

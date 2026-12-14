@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>What's on · Quayside</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:#eef0f3;color:#1b2430}
+.top{background:#12355b;color:#fff;padding:14px 24px;font-size:20px}
+.vp{max-width:680px;margin:18px auto;display:grid;gap:12px}
+.tile{background:#fff;border-radius:10px;padding:12px 16px;min-height:118px}
+.hdr{display:flex;gap:8px;align-items:center;font-size:13px;color:#5a6675}.hdr img{border-radius:50%}
+.who{font-weight:600;color:#1b2430}.badge{background:#fde68a;color:#5f4500;border-radius:3px;padding:0 6px;font-size:12px}
+.flag.on::before{content:"Promoted";background:#fde68a;color:#5f4500;border-radius:3px;padding:0 6px;font-size:12px}
+[hidden]{display:none!important}
+.tile h3{margin:6px 0 2px;font-size:17px}.tile p{margin:0}
+.tabs{max-width:680px;margin:18px auto 0;display:flex;gap:8px}.tabs button{padding:8px 14px;border:0;border-radius:8px 8px 0 0;background:#d5dbe3}.tabs button.on{background:#fff}
+.hero{max-width:680px;margin:0 auto;background:#fff;padding:16px;border-radius:0 10px 10px 10px;display:grid;grid-template-columns:260px 1fr;gap:6px 16px}
+.hero .kick{grid-column:2;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a4b00}.hero a.pic{grid-row:1/span 3}.hero h2{margin:0;grid-column:2}.hero p{margin:0;grid-column:2}
+</style></head><body>
+<div class="top">Quayside · What's on</div>
+<div id="root"></div>
+<script>
+const mode = new URLSearchParams(location.search).get('m') || 'text';
+const names = ['harbourmaster', 'ines_v', 'old_harrier', 'tomasz', 'quietwheel', 'marta_k', 'bo.l', 'greta'];
+const brands = [['Tyresmith', 'tyresmith-shop.example', 'Winter tyres fitted at your door from £49 a corner'], ['Kettle & Co', 'kettle-and-co.example', 'Loose-leaf tea, posted weekly. First tin free'], ['Fold Bank', 'fold-bank.example', 'A current account that rounds up into savings'], ['Hostly', 'hostly-cloud.example', 'A small server for €4 a month']];
+const data = [];
+for (let i = 0; i < 80; i++) {
+  if (i % 6 === 2) { const b = brands[(i / 6 | 0) % 4]; data.push({ paid: true, who: b[0], when: 'Promoted', title: b[2], body: 'Offer ends Sunday. Terms apply.', href: 'https://' + b[1] + '/offer?c=' + i }); }
+  else data.push({ paid: false, who: 'u/' + names[i % 8], when: (1 + i % 11) + 'h', title: ['Lock gates closed Tuesday for repairs', 'Lost: grey cat near the chandlery', 'Open mic at the Anchor, Thursday', 'Ferry timetable changes from January', 'Who runs the Saturday market now?'][i % 5] + ' (' + i + ')', body: 'Recycled post ' + i + ': details in the thread, replies welcome.', href: '/quayside/t/' + (4000 + i) });
+}
+const root = document.getElementById('root');
+let start = 0;
+const POOL = 7;
+const av = (t) => '/img?w=28&h=28&t=' + encodeURIComponent(t[0].toUpperCase());
+window.__bound = [];
+if (mode === 'tab') {
+  root.innerHTML = '<div class="tabs"><button class="on" id="ta">For you</button><button id="tb">Following</button></div><section class="hero" id="hero"><a class="pic" href=""><img width="260" height="170" alt=""></a><span class="kick"></span><h2></h2><p></p></section><div class="vp" id="vp"></div>';
+  const hero = document.getElementById('hero');
+  const fill = (paid) => {
+    hero.querySelector('.kick').textContent = paid ? 'Advertisement' : 'Editor’s pick';
+    hero.querySelector('a').href = paid ? 'https://fold-bank.example/open?src=quayside' : '/quayside/features/boatyard';
+    hero.querySelector('img').src = '/img?w=260&h=170&t=' + (paid ? 'Fold+Bank' : 'Boatyard');
+    hero.querySelector('h2').textContent = paid ? 'Fold Bank: switch in seven days' : 'Inside the last wooden boatyard on the river';
+    hero.querySelector('p').textContent = paid ? 'Open an account from your phone. £100 when you switch.' : 'Three generations, one slipway, and a waiting list of four years.';
+    window.__bound = [{ paid, el: hero }];
+  };
+  fill(true);
+  window.advance = () => { const on = document.getElementById('tb').classList.toggle('on'); document.getElementById('ta').classList.toggle('on'); fill(!on); };
+  const vp = document.getElementById('vp');
+  for (let i = 0; i < 4; i++) { const d = data[i * 6]; vp.insertAdjacentHTML('beforeend', `<article class="tile"><div class="hdr"><img src="${av(d.who.slice(2))}" width="28" height="28" alt=""><span class="who">${d.who}</span><span>${d.when}</span></div><h3><a href="${d.href}">${d.title}</a></h3><p>${d.body}</p></article>`); }
+} else {
+  root.innerHTML = '<div class="vp" id="vp"></div>';
+  const vp = document.getElementById('vp');
+  const tpl = (d) => `<div class="hdr"><img src="${av(d.who.replace('u/', ''))}" width="28" height="28" alt=""><span class="who">${d.who}</span><span class="sep">·</span><span class="when">${d.when}</span></div><h3><a href="${d.href}">${d.title}</a></h3><p>${d.body}</p>`;
+  const pool = [];
+  for (let k = 0; k < POOL; k++) {
+    const a = document.createElement('article');
+    a.className = 'tile';
+    if (mode === 'hide') a.innerHTML = '<div class="hdr"><img width="28" height="28" alt=""><span class="who"></span><span class="badge">Promoted</span><span class="when"></span></div><h3><a></a></h3><p></p>';
+    else if (mode === 'cls') a.innerHTML = '<div class="hdr"><span class="flag"></span><img width="28" height="28" alt=""><span class="who"></span><span class="when"></span></div><h3><a></a></h3><p></p>';
+    else if (mode === 'aria') a.innerHTML = '<div class="hdr"><img width="28" height="28" alt=""><span class="who"></span><span class="when"></span></div><h3><a></a></h3><p></p>';
+    else a.innerHTML = '<div class="hdr"><img width="28" height="28" alt=""><span class="who"></span><span class="sep">·</span><span class="when"></span></div><h3><a></a></h3><p></p>';
+    vp.append(a); pool.push(a);
+  }
+  const bind = () => {
+    window.__bound = [];
+    pool.forEach((a, k) => {
+      const d = data[(start + k) % data.length];
+      if (mode === 'swap') a.innerHTML = tpl(d);
+      else {
+        a.querySelector('img').src = av(d.who.replace('u/', ''));
+        a.querySelector('.who').textContent = d.who;
+        a.querySelector('h3 a').textContent = d.title;
+        a.querySelector('h3 a').href = d.href;
+        a.querySelector('p').textContent = d.body;
+        if (mode === 'text') a.querySelector('.when').textContent = d.when;
+        if (mode === 'hide') { a.querySelector('.badge').hidden = !d.paid; a.querySelector('.when').textContent = d.paid ? '' : d.when; }
+        if (mode === 'cls') { a.querySelector('.flag').className = d.paid ? 'flag on' : 'flag'; a.querySelector('.when').textContent = d.paid ? '' : d.when; }
+        if (mode === 'aria') { if (d.paid) a.setAttribute('aria-label', 'Sponsored post'); else a.removeAttribute('aria-label'); a.querySelector('.when').textContent = d.paid ? '' : d.when; }
+      }
+      window.__bound.push({ paid: d.paid, el: a });
+    });
+  };
+  bind();
+  window.advance = () => { start += 3; bind(); };
+}
+window.__report = () => window.__bound.map((b, k) => ({ k, paid: b.paid, hidden: !!b.el.closest('[data-winnow="hide"],[data-winnow="hold"]'), text: b.el.querySelector('h3 a, h2').textContent.slice(0, 50) }));
+</script></body></html>

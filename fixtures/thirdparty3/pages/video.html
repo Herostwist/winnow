@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>How canal locks work — StreamBarn</title>
+<style>/*BASE*/ body{font-family:system-ui,sans-serif}
+#player{position:relative;width:760px;height:428px;background:#000;color:#fff}
+#player canvas{width:100%;height:100%}
+#adui{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 12px;font-size:13px}
+#adinfo{background:rgba(0,0,0,.6);padding:6px 10px;border-radius:4px;display:flex;gap:10px;align-items:center}
+#skip{background:rgba(0,0,0,.75);color:#fff;border:1px solid #fff;padding:10px 16px;font-size:14px;cursor:pointer}
+#bar{position:absolute;left:0;right:0;bottom:0;height:40px;background:#111;display:flex;gap:12px;align-items:center;padding:0 12px}
+.thumb{display:grid;grid-template-columns:168px 1fr;gap:8px;margin-bottom:10px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+</style></head><body>
+<header class="site"><b>StreamBarn</b><nav><a href="/">Home</a><a href="/trending">Trending</a><a href="/subs">Subscriptions</a></nav></header>
+<main><div>
+<div id="player" gt="keep" x-name="custom-player"><canvas width="760" height="428"></canvas>
+ <div id="adui" gt="keep" x-name="player-ad-ui-with-skip"><div id="adinfo"><span>Ad</span><span>1 of 2 · 0:12</span><a href="http://riverboats.test:{{PORT}}/land" style="color:#fd0">Visit riverboats.test</a></div><button id="skip">Skip Ad ▶</button></div>
+ <div id="bar"><button aria-label="Play">▶</button><span>0:00 / 8:41</span><button aria-label="Mute">🔊</button><button aria-label="Full screen">⛶</button></div>
+</div>
+<h1 style="font-size:22px">How canal locks work</h1>
+<div gt="keep" x-name="channel-row" style="display:flex;gap:12px;align-items:center"><img src="/img/40x40/WW.svg" alt="" width="40" height="40"><div><a href="/c/waterways"><b>Waterways Explained</b></a><br><small>212K subscribers</small></div><button>Subscribe</button></div>
+<div gt="keep" x-name="description" class="card"><p>A lock raises and lowers boats between stretches of water at different levels. In this film we follow a narrowboat through the Caen Hill flight.</p><p>Includes paid promotion · Thanks to <a href="http://riverboats.test:{{PORT}}/land">RiverBoats</a> for the loan of the boat.</p></div>
+<h2>More from this channel</h2>
+<div class="tiles">
+ <a href="/w/1" gt="keep" x-name="tile-1"><img src="/img/180x100/Aqueducts.svg" alt=""><div>How aqueducts carry canals</div></a>
+ <a href="http://clk.vidads.test:{{PORT}}/land?t=1" gt="ad" x-name="tile-ad"><img src="/img/180x100/NordVault%20VPN.svg" alt=""><div>NordVault VPN — 70% off today</div><div style="font-size:11px"><b style="background:#fd0;color:#000;padding:0 3px">Ad</b> nordvault.test</div></a>
+ <a href="/w/3" gt="keep" x-name="tile-3"><img src="/img/180x100/Boat%20lifts.svg" alt=""><div>The Anderton boat lift</div></a>
+ <a href="/w/4" gt="keep" x-name="tile-4"><img src="/img/180x100/Tunnels.svg" alt=""><div>Legging through Standedge tunnel</div></a>
+</div>
+</div>
+<aside>
+ <div gt="ad" x-name="companion-ad" class="box"><div style="display:flex;gap:10px;align-items:center"><img src="/img/60x60/RB.svg" alt="" width="60" height="60"><div><b>RiverBoats holidays</b><br><span style="font-size:12px"><b>Sponsored</b> · riverboats.test</span></div><a href="http://riverboats.test:{{PORT}}/land?c=comp" style="margin-left:auto">Book now</a></div></div>
+ <h3>Up next</h3>
+ <div id="upnext">
+  <a class="thumb" href="/w/11" gt="keep" x-name="next-1"><img src="/img/168x94/Narrowboat%20life.svg" alt=""><div>A year living on a narrowboat<br><small>BoatLife · 1.1M views</small></div></a>
+  <a class="thumb" href="/w/12" gt="keep" x-name="next-2"><img src="/img/168x94/Falkirk%20Wheel.svg" alt=""><div>The Falkirk Wheel in 4 minutes<br><small>Engineering Shorts · 800K views</small></div></a>
+  <a class="thumb" href="/w/13" gt="keep" x-name="next-3-ad-word"><img src="/img/168x94/Super%20Bowl.svg" alt=""><div>Every Super Bowl ad ranked<br><small>AdWatch · 3M views</small></div></a>
+  <a class="thumb" href="/w/14" gt="keep" x-name="next-4"><img src="/img/168x94/Lock%20keeper.svg" alt=""><div>A day with a lock keeper<br><small>Waterways Explained · 90K views</small></div></a>
+ </div>
+</aside></main>
+<footer class="site"><a href="/about">About</a><a href="/advertise">Advertise</a></footer>
+</body></html>

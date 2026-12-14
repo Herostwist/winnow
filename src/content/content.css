@@ -1,0 +1,9 @@
+/* Winnow: reversible hiding. Attribute values are set only by the content script. */
+[data-winnow="hide"] { display: none !important; }
+/* A child with its own visibility rule can otherwise stay clickable
+   and in the tab order inside a blank space. */
+[data-winnow="hold"], [data-winnow="hold"] *,
+[data-winnow-group="hold"], [data-winnow-group="hold"] * { visibility: hidden !important; }
+[data-winnow-group="hide"] { display: none !important; }
+/* Winnow's own layers (picker, notice, chips) never print (N15). */
+@media print { winnow-overlay { display: none !important; } }

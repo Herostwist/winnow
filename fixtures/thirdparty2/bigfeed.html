@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Latest – The Scroll</title>
+<style>body{font:15px/1.45 system-ui;margin:0;background:#f3f3f1}.tl{max-width:680px;margin:0 auto;padding:10px}.it{background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:96px 1fr;gap:10px;min-height:88px}
+.it img{border-radius:6px}.kicker{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.05em}.it a{color:#123;text-decoration:none;font-weight:600}
+</style></head><body><div class="tl" id="tl"></div>
+<script>
+const P='{{PORT}}'; const N=Number(new URLSearchParams(location.search).get('n')||2000);
+const topics=['Harbour','Council','Markets','Weather','Sport','Science','Travel','Food','Books','Film'];
+let html='';
+for(let i=0;i<N;i++){
+  const ad=i%10===7; const t=topics[i%10];
+  if(ad){ const style=i%30; const lab= style===7?'<div class="kicker">Sponsored</div>': style===17?'<div class="kicker"><span class="pk"></span></div>':'<div class="kicker">Paid post</div>';
+    html+=`<div class="it" gt="ad" x-name="ad-${i}"><a href="http://www.brand${i%13}.test:${P}/go?c=${i}"><img src="/img?w=96&h=72&t=B${i%13}" width="96" height="72" alt=""></a><div>${lab}<a href="http://www.brand${i%13}.test:${P}/go?c=${i}">Offer ${i}: save on ${t.toLowerCase()} essentials this week</a><div style="color:#666;font-size:13px">brand${i%13}.test</div></div></div>`;
+  } else {
+    const out=i%4===1; const href= out?`http://www.source${i%9}.test:${P}/story/${i}`:`/story/${i}`;
+    html+=`<div class="it" gt="neg" x-name="org-${i}"><a href="${href}"><img src="/img?w=96&h=72&t=${t}" width="96" height="72" alt=""></a><div><div class="kicker">${t}</div><a href="${href}">${t} story number ${i}: what happened and why it matters</a><div style="color:#666;font-size:13px">${out?`via source${i%9}.test`:'The Scroll'} · ${i%59} min ago</div></div></div>`;
+  }
+}
+const st=document.createElement('style'); st.textContent='.pk::before{content:"Promoted"}'; document.head.append(st);
+document.getElementById('tl').innerHTML=html;
+</script></body></html>

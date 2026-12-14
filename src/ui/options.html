@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winnow settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <div class="layout">
+    <nav class="sidenav" aria-label="Settings sections">
+      <div class="brand"><img src="icons/icon-48.png" alt="" width="30" height="30"><strong>Winnow</strong></div>
+      <a href="#behaviour">Behaviour</a>
+      <a href="#sites">Sites</a>
+      <a href="#model">Model</a>
+      <a href="#corrections">Your corrections</a>
+      <a href="#data">Label log</a>
+      <a href="#advanced">Advanced</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <main>
+      <!-- ============================================================ behaviour -->
+      <section class="card panel" id="behaviour" aria-labelledby="behaviour-h">
+        <header><h2 id="behaviour-h">Behaviour</h2><p>Choose when Winnow checks pages and how it handles ads.</p></header>
+        <fieldset class="radio-cards" style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Mode</legend>
+          <label class="radio-card"><input type="radio" name="mode" value="manual"><strong>Manual</strong><span>To scan, click Winnow’s toolbar button, then <em>Hide ads on this page</em> (or press the shortcut). Saved hides and sites on your “Always run on” list still work automatically.</span></label>
+          <label class="radio-card"><input type="radio" name="mode" value="auto"><strong>Automatic</strong><span>Winnow checks pages as they load and watches for new ads. Sites on “Never run on” are skipped.</span></label>
+        </fieldset>
+        <div class="setting">
+          <div class="text"><label for="highlight">Highlight only</label><span>Keep ads visible with an outline and a short explanation of why Winnow picked them.</span></div>
+          <label class="switch"><input type="checkbox" role="switch" id="highlight"><span></span></label>
+        </div>
+        <div class="field" id="threshold-field">
+          <div class="row"><label for="threshold" class="grow">How sure a server model must be before hiding</label><output class="threshold-value" id="threshold-value" for="threshold"></output></div>
+          <input type="range" id="threshold" min="0.6" max="0.95" step="0.05" aria-describedby="threshold-hint">
+          <span class="hint" id="threshold-hint"></span>
+        </div>
+        <div class="setting">
+          <div class="text"><span class="muted">Keyboard shortcut for <strong>Hide ads on this page</strong>: <kbd id="shortcut-now">—</kbd></span></div>
+          <button class="btn sm" id="shortcut-change" type="button">Change shortcut</button>
+        </div>
+      </section>
+
+      <!-- ============================================================ sites -->
+      <section class="card panel" id="sites" aria-labelledby="sites-h">
+        <header><h2 id="sites-h">Sites</h2><p>Rules are matched against the address of the page in the tab (frames inside a page follow it). “Never run on” always wins.</p></header>
+        <div class="rules">
+          <div class="rule-list" id="always-list">
+            <h3>Always run on</h3>
+            <p class="help">Scan these automatically, even in manual mode.</p>
+            <div class="chips" role="list"></div>
+            <form class="row" novalidate>
+              <label class="sr-only" for="always-input">Add a site to “Always run on”</label>
+              <input class="grow" type="text" id="always-input" placeholder="news.example.com" autocomplete="off" spellcheck="false" aria-describedby="always-err">
+              <button class="btn" type="submit">Add</button>
+            </form>
+            <div class="err" id="always-err" aria-live="polite"></div>
+          </div>
+          <div class="rule-list" id="never-list">
+            <h3>Never run on</h3>
+            <p class="help">Winnow does nothing at all on these sites.</p>
+            <div class="chips" role="list"></div>
+            <form class="row" novalidate>
+              <label class="sr-only" for="never-input">Add a site to “Never run on”</label>
+              <input class="grow" type="text" id="never-input" placeholder="bank.example" autocomplete="off" spellcheck="false" aria-describedby="never-err">
+              <button class="btn" type="submit">Add</button>
+            </form>
+            <div class="err" id="never-err" aria-live="polite"></div>
+          </div>
+        </div>
+        <details>
+          <summary class="small"><strong>How patterns match</strong></summary>
+          <div class="semantics" style="margin-top:10px">
+            <code>example.com</code><span>example.com and every subdomain (www.example.com, shop.example.com)</span>
+            <code>*.example.com</code><span>subdomains only — <em>not</em> example.com itself</span>
+            <code>news.*</code><span>any site whose name starts with “news.” (news.example.com, news.example.co.uk)</span>
+            <code>shop.*.com</code><span>“shop.”, then one or more parts, then “.com”</span>
+            <code>*</code><span>every site (Winnow asks before saving it)</span>
+            <code>com</code><span>every site whose address ends in .com (the same for co.uk and other endings)</span>
+            <span></span><span>A <code>*</code> stands for one or more whole name parts. Case, ports and paths are ignored; pasting a full URL keeps just its site. Paste several sites at once, separated by commas, spaces or new lines.</span>
+          </div>
+        </details>
+        <div class="tester">
+          <label for="tester-input">Does this address match?</label>
+          <input type="text" id="tester-input" placeholder="https://www.example.com/article" autocomplete="off" spellcheck="false">
+          <output id="tester-out" aria-live="polite" class="muted">Type an address to see what Winnow would do there.</output>
+        </div>
+      </section>
+
+      <!-- ============================================================ model -->
+      <section class="card panel" id="model" aria-labelledby="model-h">
+        <header><h2 id="model-h">Model</h2><p>Which model decides what is an ad. The built-in model runs inside Winnow, so page descriptions never leave this computer. A model server receives them at the address you give it; keep that server on this computer to keep them here.</p></header>
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend class="sr-only">Model</legend>
+          <label class="choice"><input type="radio" name="backend" value="builtin"><span><strong>Built-in model — nothing to set up</strong><small>A small classifier that ships inside Winnow and runs in the browser. Judges a page part in well under a millisecond, works offline, and was trained to hide only when it is very sure.</small></span></label>
+          <label class="choice"><input type="radio" name="backend" value="server"><span><strong>Local model server (advanced)</strong><small>A language model you run yourself (oMLX, LM Studio, Ollama, llama.cpp). Slower (about a second per page part) and it needs setting up below.</small></span></label>
+        </fieldset>
+        <details id="server-box">
+          <summary><strong>Model server</strong> <span class="muted small" id="server-summary"></span></summary>
+          <p class="small muted" style="margin:8px 0 12px">Any OpenAI-compatible server. Run it on this computer to keep page descriptions here. <a href="onboarding.html#server">Setup guide</a></p>
+          <div class="field">
+            <label for="base-url">Server address</label>
+            <input type="url" id="base-url" placeholder="http://127.0.0.1:8000/v1" spellcheck="false" aria-describedby="base-url-hint base-url-err">
+            <span class="hint" id="base-url-hint">Usually ends in <code>/v1</code>. oMLX: <code>http://127.0.0.1:8000/v1</code> · LM Studio: <code>http://127.0.0.1:1234/v1</code> · Ollama: <code>http://127.0.0.1:11434/v1</code> · llama.cpp: <code>http://127.0.0.1:8080/v1</code></span>
+            <span class="err" id="base-url-err" aria-live="polite"></span>
+            <span class="hint warn-text" id="base-url-warn" aria-live="polite" hidden></span>
+          </div>
+          <div class="field">
+            <label for="api-key">API key <span class="muted" style="font-weight:400">(optional)</span></label>
+            <div class="row">
+              <input class="grow" type="password" id="api-key" autocomplete="off" spellcheck="false" placeholder="Only if your server requires one" aria-describedby="api-key-hint">
+              <button class="btn" type="button" id="api-key-show" aria-pressed="false">Show</button>
+            </div>
+            <span class="hint" id="api-key-hint">Stored only on this computer (never synced) and only sent to the server address above.</span>
+          </div>
+          <div class="field">
+            <label for="model-select">Model</label>
+            <div class="row">
+              <select class="grow" id="model-select" aria-describedby="model-hint"></select>
+              <button class="btn" type="button" id="model-refresh">Refresh list</button>
+            </div>
+            <span class="hint" id="model-hint">A small instruction-tuned model (about 4B parameters) is fast enough for most pages; larger models are more accurate but slower.</span>
+          </div>
+          <div class="row">
+            <button class="btn primary" type="button" id="test">Test connection</button>
+            <div class="grow conn-result" id="test-result" aria-live="polite"></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============================================================ corrections -->
+      <section class="card panel" id="corrections" aria-labelledby="corrections-h">
+        <header><h2 id="corrections-h">Your corrections</h2><p>When you press <em>Not an ad</em> on something Winnow hid, or hide something yourself with <em>Hide something Winnow missed</em>, Winnow remembers it for that site for 180 days. No model can override these. They are the only decisions about individual items that Winnow keeps from one visit to the next.</p></header>
+        <div class="row"><input class="grow" type="search" id="rules-filter" placeholder="Filter by site" aria-label="Filter corrections by site" autocomplete="off" spellcheck="false"><button class="btn danger" type="button" id="rules-clear">Remove all…</button></div>
+        <ul class="rules-list" id="rules-list" aria-live="polite"></ul>
+      </section>
+
+      <!-- ============================================================ data -->
+      <section class="card panel" id="data" aria-labelledby="data-h">
+        <header><h2 id="data-h">Label log</h2><p>Optionally keep a local record of each judged page part (the description the model saw, its verdict, and your corrections, including things you hid yourself). It can be exported to help retrain the built-in model. It never leaves this computer unless you export it.</p></header>
+        <div class="setting">
+          <div class="text"><label for="labellog">Keep a label log</label><span id="labellog-count">Off</span></div>
+          <label class="switch"><input type="checkbox" role="switch" id="labellog"><span></span></label>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="export">Export as JSONL</button>
+          <button class="btn danger" type="button" id="clear">Clear log…</button>
+        </div>
+      </section>
+
+      <!-- ============================================================ advanced -->
+      <section class="card panel" id="advanced" aria-labelledby="advanced-h">
+        <header><h2 id="advanced-h">Advanced</h2></header>
+        <div class="setting">
+          <div class="text"><label for="debug">Debug mode</label><span>For fixing problems. Winnow writes how long each step took to the browser’s developer console, shows in the popup how long the model usually takes to answer and how long its slowest answers take (the p50 and p95 times), and marks each part of the page it looked at.</span></div>
+          <label class="switch"><input type="checkbox" role="switch" id="debug"><span></span></label>
+        </div>
+        <div class="field">
+          <label for="max">Most page parts checked at once</label>
+          <input type="number" id="max" min="40" max="1000" step="20" style="max-width:120px" aria-describedby="max-hint">
+          <span class="hint" id="max-hint">Winnow looks at a page in parts: a banner, a card in a feed, a frame. This is how many it keeps track of on one page. Parts that leave the page free their place. If a page reaches this number, the popup says so.</span>
+        </div>
+        <!-- Only a model server uses these two (L6): shown only when one is chosen. -->
+        <div class="server-only" id="server-advanced">
+          <h3 class="small">Model server only</h3>
+          <div class="field">
+            <label for="batch">Questions sent to the server at the same time</label>
+            <input type="number" id="batch" min="1" max="8" step="1" style="max-width:120px" aria-describedby="batch-hint">
+            <span class="hint" id="batch-hint">Winnow asks the server about one page part per question. Servers that can answer several questions together (oMLX, llama.cpp with --parallel, vLLM) are fastest at 4; use 1 or 2 for a server that answers one at a time.</span>
+          </div>
+          <div class="field">
+            <label for="timeout">How long to wait for an answer (seconds)</label>
+            <input type="number" id="timeout" min="2" max="120" step="1" style="max-width:120px" aria-describedby="timeout-hint">
+            <span class="hint" id="timeout-hint">If the server hasn’t answered by then, Winnow leaves that part of the page visible.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ about -->
+      <section class="card panel" id="about" aria-labelledby="about-h">
+        <header><h2 id="about-h">About Winnow</h2><p id="version"></p></header>
+        <p><a href="onboarding.html" id="about-welcome">How to pin and use Winnow</a> (the welcome page)</p>
+        <div class="prose">
+          <h3>How it works</h3>
+          <ul>
+            <li>On each page, Winnow’s own code picks out page parts that <em>could</em> be adverts — frames, feed cards, sticky bars, blocks labelled “Sponsored”, blocks whose links leave the site — without any lists of ad networks.</li>
+            <li>It describes each page part (size, position, a snippet of visible text, link hosts, any “Sponsored”-style label) and the built-in model scores it, inside the browser. If you chose a model server instead, the description goes to that server, at the address you set.</li>
+            <li>Code rules decide what may never be hidden (dialogs, navigation, forms, players, the site’s own stories) and what evidence a hide needs. Page parts the model is confident about are hidden with a reversible style; ones it is unsure about stay visible. “Show hidden items” in Winnow’s popup (its toolbar button) puts them back.</li>
+          </ul>
+          <h3>What it doesn’t do</h3>
+          <ul>
+            <li><strong>It doesn’t block requests.</strong> This is cosmetic blocking: ads and trackers still load and run before their page part is hidden. Pair Winnow with your browser’s tracking protection if that matters to you.</li>
+            <li>It can’t see inside other sites’ frames, read images, or catch ads with no visible clue in their text or structure.</li>
+            <li>It doesn’t remember the model’s decisions between visits, because an ad and real content can look identical. Of decisions about individual items, only your own corrections are kept (see above), along with your settings and site rules.</li>
+          </ul>
+          <h3>Privacy</h3>
+          <p>No analytics, no accounts, no remote code. With the built-in model Winnow makes no network requests at all; with a model server, only to the address you set. Settings, your corrections and the optional label log stay in this browser profile.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

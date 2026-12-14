@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Regressions — Winnow fixtures</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #f3f4f2; color: #222; }
+  main { max-width: 760px; margin: 0 auto; background: #fff; padding: 16px 20px; }
+  .card { display: flex; gap: 12px; border: 1px solid #ddd; border-radius: 8px; padding: 10px; margin: 10px 0; }
+  .card img { flex: none; }
+  .lab { font-size: 11px; text-transform: uppercase; color: #777; }
+  section { margin: 24px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Regression page</h1>
+  <p>Each block below reproduces a round-1 finding. Ground truth is in gt attributes.</p>
+
+  <!-- M6: the heading of an EARLIER block must not become the context of a later one. -->
+  <section id="picks">
+    <h2>Sponsored picks</h2>
+    <p>Our editors chose these for you. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+  </section>
+  <section>
+    <div class="card" gt="neg" gt-name="later-block">
+      <img src="/img/120x80/Gardening.svg" width="120" height="80" alt="">
+      <div><a href="http://gardenersworld.test:{{PORT}}/guide">Read the gardening guide on Gardeners World</a><p>A good guide to winter pruning from another site.</p></div>
+    </div>
+  </section>
+
+  <!-- Shadow DOM: an ad card inside an open shadow root is found. -->
+  <div id="shadow-host" gt="ad" gt-name="shadow-ad"></div>
+  <script>
+    (function () {
+      var root = document.getElementById('shadow-host').attachShadow({ mode: 'open' });
+      root.innerHTML = '<style>.card{display:flex;gap:12px;border:1px solid #ddd;border-radius:8px;padding:10px;margin:10px 0}.lab{font-size:11px;color:#777}</style>' +
+        '<div class="card"><img src="/img/120x80/Lamp.svg" width="120" height="80" alt=""><div><div class="lab">Sponsored</div>' +
+        '<a href="http://lumen-lamps.test:' + location.port + '/sale">Lumen desk lamps, 30% off this week</a><p>Warm light for long evenings.</p></div></div>';
+    })();
+  </script>
+
+  <!-- M4: more labelled ads than the live budget (set to 40 by the test). -->
+  <section id="many"></section>
+  <script>
+    (function () {
+      var s = document.getElementById('many'), h = '';
+      for (var i = 0; i < 70; i++) {
+        h += '<div class="card" gt="ad" gt-name="many-' + i + '"><img src="/img/120x80/Item%20' + i + '.svg" width="120" height="80" alt=""><div><div class="lab">Sponsored</div>' +
+             '<a href="http://brand' + i + '.test:' + location.port + '/x">Brand ' + i + ' — a great offer number ' + i + '</a><p>Something to buy, item ' + i + '.</p></div></div>';
+        h += '<p>Ordinary paragraph ' + i + ' of the article, with enough words to separate the cards from each other on the page.</p>';
+      }
+      s.innerHTML = h;
+    })();
+  </script>
+</main>
+</body>
+</html>

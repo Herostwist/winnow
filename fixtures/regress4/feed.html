@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harbour Lane Gazette — Feed</title>
+<!-- Round-4 finding 5 (rebuilt from the tester's report): a feed card whose "Sponsored" label is
+     a CSS pseudo-element, a sticky "Sponsored" footer bar, an organic story and the site's own
+     store special that must stay, and feed items (one of them sponsored) inserted late. -->
+<style>
+  body { font: 16px/1.5 Georgia, serif; margin: 0; background: #fafaf7; color: #222; }
+  header { padding: 14px 24px; background: #12324a; color: #fff; }
+  header a { color: #fff; margin-right: 14px; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .feed { display: flex; flex-direction: column; gap: 18px; }
+  .item { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 14px; display: flex; gap: 14px; min-height: 120px; }
+  .item img { width: 160px; height: 110px; object-fit: cover; background: #cfd8dc; }
+  .item h3 { margin: 0 0 6px; font-size: 19px; }
+  .item p { margin: 0; color: #555; font-size: 15px; }
+  .pk::before { content: "Sponsored"; display: block; font: 12px/1.4 Arial, sans-serif; color: #777; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: #fff8e1; border-top: 1px solid #e0c97f; padding: 10px 24px; display: flex; gap: 14px; align-items: center; font: 15px Arial, sans-serif; }
+  .sticky .tag { font-size: 12px; color: #8a6d00; text-transform: uppercase; }
+  .store { background: #e8f5e9; border-color: #a5d6a7; }
+  footer { height: 120px; }
+</style>
+</head>
+<body>
+<header><a href="/">Home</a><a href="/news/">News</a><a href="/sport/">Sport</a><a href="/store/">Store</a></header>
+<main>
+  <div class="feed" id="feed">
+    <article class="item" id="story1">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+      <div><h3><a href="/news/harbour-wall-repairs">Harbour wall repairs to finish before the winter storms</a></h3>
+      <p>Engineers say the last section of the sea wall will be ready by the end of the month, ahead of the forecast gales.</p></div>
+    </article>
+    <article class="item" id="sponsored-card">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+      <div><div class="pk"></div><h3><a href="https://atlas-tools.example/winter-sale?utm_source=gazette">Atlas Tools: the cordless drill set tradespeople swear by</a></h3>
+      <p>Save 30% on the Atlas 18V kit this week only. Free delivery on orders over £40.</p></div>
+    </article>
+    <article class="item store" id="store-special">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+      <div><h3><a href="/store/calendar-2027">From the Gazette store: the 2027 harbour calendar</a></h3>
+      <p>Twelve photographs from our readers, printed locally. Every sale supports the Gazette.</p></div>
+    </article>
+    <article class="item" id="story2">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+      <div><h3><a href="/news/ferry-timetable">Ferry timetable changes from next Monday</a></h3>
+      <p>The early crossing moves to 06:40 and an extra evening sailing is added on Fridays and Saturdays.</p></div>
+    </article>
+  </div>
+  <footer></footer>
+</main>
+<div class="sticky" id="sticky-sponsor">
+  <span class="tag">Sponsored</span>
+  <a href="https://brightwave-broadband.example/offer">Brightwave Broadband — full fibre from £22 a month. Check your street today</a>
+</div>
+<script>
+  // Lazy insertion: three more feed items arrive after load, one of them a sponsored card
+  // labelled by the same CSS pseudo-element.
+  const add = (id, html, cls) => {
+    const a = document.createElement('article');
+    a.className = 'item' + (cls ? ' ' + cls : '');
+    a.id = id;
+    a.innerHTML = '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">' + html;
+    document.getElementById('feed').appendChild(a);
+  };
+  setTimeout(() => {
+    add('story3', '<div><h3><a href="/news/lifeboat-day">Lifeboat open day raises record sum</a></h3><p>More than two thousand visitors toured the station and watched the launch demonstration.</p></div>');
+    add('late-sponsored', '<div><div class="pk"></div><h3><a href="https://kettleworth-holidays.example/spring?utm_source=gazette">Kettleworth Holidays: lakeside lodges from £299</a></h3><p>Book a spring break by Friday and get the second week half price.</p></div>');
+    add('story4', '<div><h3><a href="/sport/regatta-results">Regatta results: home crews take three titles</a></h3><p>The junior four led from start to finish in the final race of the season.</p></div>');
+  }, 1500);
+</script>
+</body>
+</html>

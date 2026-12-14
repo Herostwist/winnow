@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Everything · Saltmarsh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Verdana,sans-serif;background:#f4f1ea;color:#2a2620}
+.top{position:sticky;top:0;background:#2a2620;color:#f4f1ea;padding:10px 20px;z-index:2}
+.thread{max-width:640px;margin:14px auto}
+.entry{background:#fff;border:1px solid #ddd5c4;margin-bottom:8px;padding:10px 14px;height:132px;overflow:hidden}
+.topline{display:flex;gap:8px;align-items:center;font-size:13px}.topline img{border-radius:4px}.t{color:#857b68;margin-left:auto}
+.entry p{margin:6px 0}.entry a{font-size:13px}
+</style></head><body><div class="top">Saltmarsh · everything, newest first</div><div class="thread" id="th"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const N = Number(q.get('n') || 6000), EVERY = Number(q.get('every') || 13);
+const brands = ['Tyresmith', 'Kettle & Co', 'Fold Bank', 'Hostly', 'Parcelwise', 'Nordlys Bikes'];
+const users = ['reedbed', 'avocet', 'mudlark', 'tidewatcher', 'samphire', 'eelgrass', 'curlew', 'saltern'];
+const say = ['Spring tide tonight, 5.9 m at the sluice. Car park will flood again.', 'Anyone else see the seal by the old jetty this morning?', 'Council says the sea wall path reopens in March.', 'Found a single glove on the causeway, left it on the post.', 'Oyster shed has reopened, weekends only until Easter.', 'Does anyone have a tide table for the creek, not the bar?'];
+window.__paid = [];
+let html = '';
+for (let i = 0; i < N; i++) {
+  if (i % EVERY === 7) {
+    window.__paid.push(i);
+    const b = brands[(i / EVERY | 0) % brands.length];
+    html += `<div class="entry" id="e${i}"><div class="topline"><img src="/img?w=24&h=24&t=${b[0]}" width="24" height="24" alt=""><b>${b}</b><span class="t">Sponsored</span></div><p>${b}: winter offer ${i}. Free delivery this week on everything in the shop.</p><a href="https://${b.toLowerCase().replace(/\W+/g, '-')}.example/offer?n=${i}">Shop now</a></div>`;
+  } else {
+    const u = users[i % users.length];
+    html += `<div class="entry" id="e${i}"><div class="topline"><img src="/img?w=24&h=24&t=${u[0].toUpperCase()}" width="24" height="24" alt=""><b>${u}</b><span class="t">${1 + (i % 23)}h</span></div><p>${say[i % say.length]} (#${i})</p><a href="${i % 9 === 4 ? 'https://tide-tables.example/creek/' + i : '/saltmarsh/p/' + i}">${i % 9 === 4 ? 'tide-tables.example' : 'permalink'}</a></div>`;
+  }
+}
+document.getElementById('th').innerHTML = html;
+window.__sight = () => { // sponsored entries a reader can see now, and ordinary entries Winnow has hidden so far
+  const vh = innerHeight; const seen = [];
+  const first = Math.max(0, Math.floor((scrollY - 200) / 140) - 3), last = Math.min(N - 1, Math.ceil((scrollY + vh) / 132) + 40);
+  for (const i of window.__paid) { if (i < first - 400 || i > last + 400) continue; const e = document.getElementById('e' + i); const r = e.getBoundingClientRect(); if (r.height > 0 && r.bottom > 60 && r.top < vh - 20) seen.push(i); }
+  return seen;
+};
+window.__wrong = () => [...document.querySelectorAll('.entry[data-winnow="hide"],.entry[data-winnow="hold"]')].map((e) => Number(e.id.slice(1))).filter((i) => i % EVERY !== 7);
+window.__hiddenPaid = () => window.__paid.filter((i) => { const e = document.getElementById('e' + i); return e.getAttribute('data-winnow') === 'hide' || e.getAttribute('data-winnow') === 'hold'; }).length;
+</script></body></html>

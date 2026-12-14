@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Market Wire</title>
+<style>body{margin:0;font:16px/1.5 Arial,sans-serif}main{max-width:800px;margin:0 auto;padding:16px}.adunit{border:1px solid #ddd;padding:8px;margin:16px 0;background:#f7f7f7}.lbl{display:block;font:11px Arial;text-transform:uppercase;color:#777}#ticker{background:#111;color:#0f0;padding:6px 12px;font:14px monospace;white-space:nowrap;overflow:hidden}</style></head>
+<body><div id="ticker"><span id="tk">FTSE 8000.00</span></div><main><h1>Markets close higher after a quiet week</h1>
+<p>Traders reported thin volumes through the afternoon as investors waited for the rate decision. Shares in the larger banks moved little.</p>
+<div class="adunit"><span class="lbl">Advertisement</span><a href="http://www.brandshop.test:{{PORT}}/landing?i=1"><img src="/img/600x150/Brand1.svg" width="600" height="150" alt=""></a></div>
+<p>The pound was flat against the dollar. Analysts said the week ahead holds little scheduled news.</p>
+<p>Energy firms led the gains while retailers fell back after last week's rally.</p>
+<div class="adunit"><span class="lbl">Sponsored</span><a href="http://www.brandshop.test:{{PORT}}/landing?i=2"><img src="/img/600x150/Brand2.svg" width="600" height="150" alt=""></a></div>
+<ul id="prices"><li>Oil <b id="p1">80.10</b></li><li>Gold <b id="p2">2400.5</b></li></ul>
+<p>Bond yields were unchanged at the close.</p></main>
+<script>let n=0;setInterval(()=>{n++;document.getElementById('tk').textContent='FTSE '+(8000+n*0.25).toFixed(2)+'  DAX '+(18000+n).toFixed(0);document.getElementById('p1').textContent=(80+n/100).toFixed(2);const li=document.createElement('li');li.textContent='Trade '+n;const ul=document.getElementById('prices');ul.appendChild(li);if(ul.children.length>8)ul.children[2].remove();},330);</script></body></html>

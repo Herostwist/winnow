@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Results for "espresso machine" – Brookfield Market</title>
+<!-- Round 5: layouts rebuilt from what the tester and the headless runs saw on a large marketplace
+     (left filter column marked role=dialog) and two slots (an "Advertisement"-titled frame, an
+     untitled map frame). Round 7: the synthetic sponsored cards, brand carousel, video row,
+     search-engine ads and Japanese shop card that were here are replaced by pages rebuilt from
+     real saved pages (fixtures/real7/, tests/e2e/real7.spec.ts), which assert every one of those
+     units whole and every neighbour kept. -->
+<style>
+body{font:14px/1.4 system-ui;margin:0;background:#fff;color:#111}
+header{display:flex;gap:12px;align-items:center;background:#131921;color:#fff;padding:10px 16px}
+header input{flex:1;padding:8px}
+#layout{display:flex;gap:18px;padding:14px 16px}
+#filters{width:230px;flex:none;border-right:1px solid #eee;padding-right:10px}
+#filters h3{font-size:14px;margin:12px 0 4px}
+#filters label{display:block;font-size:13px}
+#results{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:1px solid #e3e3e3;border-radius:6px;padding:10px;background:#fff}
+.card img{display:block;width:100%;height:auto}
+.card a.t{color:#0f1111;text-decoration:none;font-size:14px;display:block;margin:6px 0}
+.price{font-size:18px;font-weight:600}
+.sp{font-size:12px;color:#565959}
+.group{margin:22px 0;border-top:1px solid #ddd;padding-top:12px}
+.group h2{font-size:18px;margin:0}
+.rail{display:flex;gap:12px;margin-top:10px}
+.tile{width:180px;border:1px solid #eee;padding:8px}
+.vrow{display:flex;gap:16px;margin:22px 0;border:1px solid #eee;padding:12px}
+.vrow .vid{width:360px;flex:none}
+.vrow .prod{flex:1}
+.serp{max-width:720px;margin:30px 16px}
+.res{margin:18px 0}
+.res a{font-size:18px;color:#1a0dab}
+.pole{border:1px solid #ddd;border-radius:8px;padding:12px;margin:18px 0}
+.pole .tiles{display:flex;gap:10px;overflow:hidden}
+.pole .t{width:130px;flex:none;font-size:13px}
+.jp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 16px}
+.jp .cell{border:1px solid #eee;padding:8px}
+.badges{display:flex;justify-content:space-between;font-size:11px;color:#666}
+.slotwrap{margin:24px 16px;text-align:center}
+</style></head><body>
+<header><strong>Brookfield</strong><form action="/s"><input name="k" value="espresso machine" aria-label="Search"></form><a href="/basket" style="color:#fff">Basket</a></header>
+<div id="layout">
+  <div id="filters" role="dialog" aria-label="Filters">
+    <h3>Delivery</h3><label><input type="checkbox"> Next-day delivery</label><label><input type="checkbox"> Free delivery</label>
+    <h3>Brand</h3><label><input type="checkbox"> Corvo</label><label><input type="checkbox"> Lantern</label><label><input type="checkbox"> Mira</label><label><input type="checkbox"> Halden</label>
+    <h3>Customer reviews</h3><a href="/s?r=4">4 stars &amp; up</a><br><a href="/s?r=3">3 stars &amp; up</a>
+    <h3>Price</h3><a href="/s?p=1">Under £100</a><br><a href="/s?p=2">£100 to £250</a><br><a href="/s?p=3">£250 to £500</a><br><a href="/s?p=4">Over £500</a>
+    <h3>Colour</h3><label><input type="checkbox"> Black</label><label><input type="checkbox"> Silver</label><label><input type="checkbox"> Red</label>
+  </div>
+  <main id="results"><p>Results for “espresso machine”: see fixtures/real7/ (round 7).</p></main>
+</div>
+
+
+<div class="slotwrap" id="titled-slot"><iframe title="Advertisement" src="http://gw.adlattice-cdn.test:{{PORT}}/frame?t=Leaderboard&amp;bg=%23345" width="728" height="90" frameborder="0" scrolling="no"></iframe></div>
+<div class="slotwrap" id="untitled-frame"><iframe src="http://maps.tilework.test:{{PORT}}/frame?t=Store%20map&amp;bg=%23cde" width="728" height="90" frameborder="0"></iframe></div>
+<footer style="padding:30px 16px;color:#555">© Brookfield Market</footer>
+</body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Harbour Portal</title><style>body{margin:0;font:16px/1.5 Arial,sans-serif}</style></head><body><portal-app></portal-app>
+<script>
+// A portal built from nested components, every one an open shadow root:
+// portal-app (1) > page-section (2) > feed-row (3) > feed-cell (4) > story-tile / paid-tile (5).
+// ?late=ms draws the rows that long after the page has loaded.
+const P = '{{PORT}}', LATE = Number(new URLSearchParams(location.search).get('late') || 0);
+const CARD = '.card{box-sizing:border-box;border:1px solid #ddd;border-radius:8px;padding:10px;margin:0;background:#fff;height:250px;overflow:hidden}.card img{display:block}.k{font:12px Arial;color:#666}h3{margin:6px 0;font-size:16px}a{color:#123;text-decoration:none}';
+const def = (name, fn) => customElements.define(name, class extends HTMLElement { connectedCallback() { if (this.shadowRoot) return; const r = this.attachShadow({ mode: 'open' }); fn.call(this, r); } });
+const T = ['Ferry timetable changes for the spring', 'Schools reopen after the storm', 'Council votes on the new sea wall', 'Harbour festival returns in June', 'Library extends its opening hours', 'New cycle path along the coast'];
+const story = (i) => `<article class="card story" id="s${i}"><a href="/story/${i}"><img src="/img/260x120/Story${i}.svg" width="260" height="120" alt=""><h3>${T[i % T.length]}</h3></a><span class="k">The Harbour Post · ${i + 2} h</span></article>`;
+const paid = (id, label) => `<article class="card paid" id="${id}"><a href="http://www.brandshop.test:${P}/landing?c=${id}"><img src="/img/260x120/${id}.svg" width="260" height="120" alt=""><h3>Waterproof boots, now half price</h3><div class="k">Boots &amp; Coats</div></a><div class="k lbl">${label}</div></article>`;
+def('portal-app', (r) => { r.innerHTML = '<style>main{max-width:900px;margin:0 auto;padding:20px}</style><main><h1>Harbour Portal</h1><page-section></page-section></main>'; });
+def('page-section', (r) => { r.innerHTML = '<p>News from the town and the islands.</p>'; const go = () => r.lastElementChild.insertAdjacentHTML('afterend', '<feed-row kind="three"></feed-row><feed-row kind="five"></feed-row><div style="height:900px"></div>'); LATE ? setTimeout(go, LATE) : go(); });
+// Level 3 draws its cards itself; or puts cells in, each drawing a tile of its own.
+def('feed-row', function (r) {
+  const g = '<style>.g{display:grid;grid-template-columns:repeat(3,280px);gap:16px;margin:16px 0}' + CARD + '</style>';
+  r.innerHTML = this.getAttribute('kind') === 'three'
+    ? `${g}<div class="g">${story(0)}${paid('ad3', 'Sponsored')}${story(1)}</div>`
+    : `${g}<div class="g"><feed-cell n="2"></feed-cell><feed-cell ad="ad5"></feed-cell><feed-cell n="3"></feed-cell><feed-cell n="4"></feed-cell><feed-cell ad="ad5b"></feed-cell><feed-cell n="5"></feed-cell></div>`;
+});
+def('feed-cell', function (r) { const ad = this.getAttribute('ad'); r.innerHTML = ad === 'ad5b' ? `<paid-card id="${ad}" class="paid"></paid-card>` : ad ? `<paid-tile ad="${ad}"></paid-tile>` : `<story-tile n="${this.getAttribute('n')}"></story-tile>`; });
+def('story-tile', function (r) { r.innerHTML = `<style>${CARD}</style>${story(Number(this.getAttribute('n')))}`; });
+def('paid-tile', function (r) { r.innerHTML = `<style>${CARD}</style>${paid(this.getAttribute('ad'), 'Sponsored')}`; });
+// A paid card drawn by two components: the label in one, the picture and the link in another.
+def('paid-card', function (r) { r.innerHTML = `<style>:host{display:block}${CARD}</style><div class="card"><card-picture></card-picture><card-badge></card-badge></div>`; });
+def('card-picture', (r) => { r.innerHTML = `<style>${CARD}</style><a href="http://www.brandshop.test:${P}/landing?c=ad5b"><img src="/img/260x120/Coats.svg" width="260" height="120" alt=""><h3>Winter coats with free delivery</h3></a>`; });
+def('card-badge', (r) => { r.innerHTML = `<style>${CARD}</style><span class="k lbl">Sponsored</span>`; });
+</script></body></html>

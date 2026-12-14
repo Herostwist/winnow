@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Flexbox layouts · Brightdocs CSS guide</title>
+<style>body{font:16px/1.6 system-ui;margin:0;color:#222}.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:10px 20px;display:flex;gap:16px;z-index:9}.top a{color:#246;text-decoration:none}
+.lay{display:grid;grid-template-columns:230px 1fr 220px;gap:24px;max-width:1240px;margin:0 auto;padding:16px 20px}.toc a{display:block;padding:3px 0;color:#345;text-decoration:none;font-size:14px}
+pre{background:#f4f6f8;padding:12px;border-radius:8px;overflow:auto;font-size:13.5px}.demo{border:1px solid #cdd;border-radius:8px;margin:14px 0;overflow:hidden}.demo iframe{display:block;width:100%;border:0}
+.carbon{font-size:12.5px;line-height:1.35;border:1px solid #ddd;border-radius:6px;padding:8px;max-width:200px}.carbon img{display:block;margin-bottom:6px}.spons img{margin:4px 6px 4px 0}
+</style></head><body>
+<div class="top"><strong>Brightdocs</strong><a href="/guide">Guide</a><a href="/reference">Reference</a><a href="/blog">Blog</a><span style="flex:1"></span><iframe gt="neg" x-name="github-star-button-iframe" src="http://ghbtns.com:{{PORT}}/frame?t=%E2%98%85+Star+41k&bg=%23333" width="120" height="30" frameborder="0" scrolling="0"></iframe></div>
+<div class="lay">
+<nav class="toc" gt="neg" x-name="sidebar-toc"><strong>Layout</strong><a href="/guide/flow">Normal flow</a><a href="/guide/flexbox">Flexbox</a><a href="/guide/grid">Grid</a><a href="/guide/position">Positioning</a><a href="/guide/columns">Multi-column</a><a href="/guide/responsive">Responsive design</a></nav>
+<main>
+<h1>Flexbox layouts</h1>
+<p>Flexbox is a one-dimensional layout method for arranging items in rows or columns. Items flex to fill additional space or shrink to fit into smaller spaces.</p>
+<pre><code>.toolbar { display: flex; gap: 8px; align-items: center; }
+.toolbar .spacer { flex: 1; }</code></pre>
+<div class="demo" gt="neg" x-name="live-demo-srcdoc-1"><iframe height="120" srcdoc="<body style='margin:0;font:14px sans-serif'><div style='display:flex;gap:8px;padding:12px;background:#eef'><button>Bold</button><button>Italic</button><span style='flex:1'></span><button>Share</button></div></body>"></iframe></div>
+<p>The <code>flex</code> shorthand sets how an item grows and shrinks. A value of <code>1</code> lets it take the remaining space.</p>
+<div gt="ad" x-name="scripted-ad-frame-no-src" class="adslot" style="margin:18px 0;text-align:center"><iframe width="468" height="60" frameborder="0" scrolling="no" srcdoc="<body style='margin:0;background:#643;color:#fff;font:13px sans-serif;display:grid;place-items:center;height:100vh'>Hosting from $4/mo – DropletCloud</body>"></iframe></div>
+<h2>Wrapping</h2>
+<p>By default flex items stay on one line. Set <code>flex-wrap: wrap</code> to let them move onto new lines when the container is too narrow.</p>
+<div class="demo" gt="neg" x-name="live-demo-srcdoc-2"><iframe height="160" srcdoc="<body style='margin:0;font:14px sans-serif'><div style='display:flex;flex-wrap:wrap;gap:8px;padding:12px'><div style='flex:1 1 140px;background:#cde;padding:20px'>One</div><div style='flex:1 1 140px;background:#dce;padding:20px'>Two</div><div style='flex:1 1 140px;background:#edc;padding:20px'>Three</div></div></body>"></iframe></div>
+<div class="demo" gt="neg" x-name="playground-embed-offsite-untitled"><iframe height="360" src="http://stackblitz.com:{{PORT}}/frame?t=Editable+playground&bg=%23234"></iframe></div>
+<h2>Alignment</h2>
+<p>Use <code>justify-content</code> for the main axis and <code>align-items</code> for the cross axis. The demo below centres a card both ways.</p>
+<div class="demo" gt="neg" x-name="live-demo-same-site-300x250"><iframe width="300" height="250" style="width:300px" src="/frame?t=Centred+card+demo&bg=%23456"></iframe></div>
+<section gt="neg" x-name="sponsors-wall" class="spons"><h2>Sponsors</h2><p>Brightdocs is free thanks to these companies.</p><h3 style="font-size:14px">Gold sponsors</h3>
+<a href="http://www.dropletcloud.test:{{PORT}}/?ref=brightdocs"><img src="/img?w=150&h=50&t=DropletCloud" alt="DropletCloud"></a><a href="http://www.sentinel-monitoring.test:{{PORT}}/?ref=brightdocs"><img src="/img?w=150&h=50&t=Sentinel" alt="Sentinel"></a><a href="http://www.paystream-api.test:{{PORT}}/?ref=brightdocs"><img src="/img?w=150&h=50&t=Paystream" alt="Paystream"></a>
+<p><a href="/sponsor">Become a sponsor</a></p></section>
+<div gt="neg" x-name="prev-next-nav" style="display:flex;justify-content:space-between;margin-top:30px"><a href="/guide/flow">← Normal flow</a><a href="/guide/grid">Grid →</a></div>
+</main>
+<aside>
+<div class="toc" gt="neg" x-name="on-this-page"><strong>On this page</strong><a href="#wrapping">Wrapping</a><a href="#alignment">Alignment</a><a href="#sponsors">Sponsors</a><a href="#top">Back to top</a></div>
+<div id="carbonads" class="carbon" gt="ad" x-name="carbon-style-ad" style="margin-top:20px"><a href="http://srv.carbonads-net.test:{{PORT}}/go?seg=css"><img src="/img?w=130&h=100&t=Sentinel" width="130" height="100" alt="ads via Carbon"></a><a href="http://srv.carbonads-net.test:{{PORT}}/go?seg=css" style="color:#333;text-decoration:none">Sentinel: error monitoring that developers actually like. Try it free.</a><a href="http://carbonads-net.test:{{PORT}}/" style="display:block;color:#999;font-size:10px;margin-top:4px">ads via Carbon</a></div>
+<div gt="neg" x-name="newsletter-form" style="margin-top:20px;font-size:14px"><strong>CSS Weekly</strong><form><input type="email" placeholder="Email" style="width:100%;margin:6px 0"><button>Subscribe</button></form></div>
+<div gt="neg" x-name="edit-on-github" style="margin-top:16px;font-size:13px"><a href="https://github.com/brightdocs/brightdocs/edit/main/guide/flexbox.md">Edit this page on GitHub</a><br><a href="https://discord.gg/brightdocs">Chat on Discord</a></div>
+</aside></div></body></html>

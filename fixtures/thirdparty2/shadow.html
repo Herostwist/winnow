@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lumen Components – news</title>
+<style>body{font:15px/1.5 system-ui;margin:0;background:#fafafa}main{max-width:900px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 300px;gap:20px}</style></head><body>
+<lumen-header gt="neg" x-name="shadow-sticky-header"></lumen-header>
+<main><div id="col"></div><aside id="rail"></aside></main>
+<script>
+const P='{{PORT}}';
+class LumenHeader extends HTMLElement{connectedCallback(){const s=this.attachShadow({mode:'open'});s.innerHTML='<style>:host{display:block;position:sticky;top:0;z-index:9}div{background:#102a43;color:#fff;padding:12px 20px;display:flex;gap:16px}a{color:#fff;text-decoration:none}</style><div><strong>Lumen</strong><nav><a href="/world">World</a> <a href="/tech">Tech</a> <a href="/life">Life</a></nav></div>';}}
+customElements.define('lumen-header',LumenHeader);
+class LumenCard extends HTMLElement{connectedCallback(){const s=this.attachShadow({mode:'open'});const href=this.getAttribute('href');const tag=this.getAttribute('tag')||'';
+ s.innerHTML=`<style>:host{display:block;margin-bottom:12px}.c{background:#fff;border:1px solid #d9e2ec;border-radius:10px;padding:12px;display:grid;grid-template-columns:150px 1fr;gap:12px}.t{font-size:11px;color:#829ab1;text-transform:uppercase}a{color:#102a43;text-decoration:none;font-weight:600}.pz::before{content:"Sponsored"}</style><div class="c"><a href="${href}"><img src="/img?w=150&h=100&t=${encodeURIComponent(this.getAttribute('img')||'')}" width="150" height="100" alt=""></a><div><div class="t">${tag}</div><a href="${href}">${this.getAttribute('title2')}</a><p style="margin:4px 0;color:#486581">${this.getAttribute('dek')||''}</p><slot></slot></div></div>`;}}
+customElements.define('lumen-card',LumenCard);
+class LumenSlot extends HTMLElement{connectedCallback(){const s=this.attachShadow({mode:'open'});s.innerHTML=`<style>:host{display:block;margin-bottom:14px;text-align:center}small{font-size:10px;color:#999;display:block}</style><small>Advertisement</small><iframe src="http://gw.adlattice-cdn.test:${P}/frame?t=${encodeURIComponent(this.getAttribute('t'))}&bg=%23533" width="${this.getAttribute('w')}" height="${this.getAttribute('h')}" frameborder="0" scrolling="no"></iframe>`;}}
+customElements.define('lumen-slot',LumenSlot);
+class LumenWidget extends HTMLElement{connectedCallback(){const s=this.attachShadow({mode:'open'});s.innerHTML='<style>:host{display:block;background:#fff;border:1px solid #d9e2ec;border-radius:10px;padding:12px;margin-bottom:14px}</style><strong>Most read</strong><ol><li><a href="/a/1">Tunnel opens a year late</a></li><li><a href="/a/2">Why bread got expensive</a></li><li><a href="/a/3">The quiet rise of heat pumps</a></li><li><a href="/a/4">A guide to the night sky in December</a></li></ol>';}}
+customElements.define('lumen-widget',LumenWidget);
+const c=(gt,name,o)=>`<lumen-card gt="${gt}" x-name="${name}" href="${o.href}" tag="${o.tag||''}" img="${o.img}" title2="${o.t}" dek="${o.d||''}">${o.slot||''}</lumen-card>`;
+col.innerHTML=[
+ c('neg','sh-organic-1',{href:'/a/11',tag:'World',img:'Summit',t:'Leaders agree shipping emissions deal',d:'Thirty-two countries sign after overnight talks.'}),
+ c('ad','sh-sponsored-shadow-label',{href:'http://www.volta-energy.test:'+P+'/go',tag:'Sponsored',img:'Volta',t:'Fix your energy bills until 2028',d:'Volta Energy'}),
+ c('neg','sh-organic-2',{href:'/a/12',tag:'Tech',img:'Chip',t:'The chip shortage nobody noticed',d:'How a single factory fire rippled through the industry.'}),
+ '<lumen-slot gt="ad" x-name="sh-slot-in-shadow" w="468" h="60" t="Shadow slot"></lumen-slot>',
+ c('neg','sh-organic-3',{href:'/a/13',tag:'Life',img:'Garden',t:'What to plant before the frost',d:'Garlic, broad beans, and patience.'}),
+ c('ad','sh-sponsored-slotted-light-label',{href:'http://www.pebble-bank.test:'+P+'/go',tag:'',img:'Pebble',t:'5.1% easy-access savings',d:'Pebble Bank',slot:'<span style="font-size:11px;color:#829ab1">Paid post</span>'}),
+ c('neg','sh-organic-4',{href:'/a/14',tag:'Science',img:'Comet',t:'A comet you can see this weekend',d:'Look north-west after sunset.'}),
+ '<lumen-card gt="ad" x-name="sh-sponsored-shadow-pseudo" href="http://www.kestrel-running.test:'+P+'/go" tag="" img="Kestrel" title2="The Kestrel 4 is here" dek="Kestrel Running" class="pzhost"></lumen-card>',
+ c('neg','sh-organic-5',{href:'/a/15',tag:'Books',img:'Novel',t:'The best novels of the year',d:'Our critics choose twenty.'}),
+].join('');
+rail.innerHTML='<lumen-slot gt="ad" x-name="sh-rail-mpu" w="300" h="250" t="Rail MPU"></lumen-slot><lumen-widget gt="neg" x-name="sh-most-read"></lumen-widget>';
+// pseudo label inside the shadow root of the last sponsored card
+customElements.whenDefined('lumen-card').then(()=>{const el=document.querySelector('.pzhost'); const t=el.shadowRoot.querySelector('.t'); t.classList.add('pz');});
+</script></body></html>

@@ -1,0 +1,46 @@
+--- a/scripts/corpus.mjs
++++ b/scripts/corpus.mjs
+@@ -19,6 +19,8 @@
+ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import path from 'node:path';
+ import { configure, launchWithExtension, tabIdFor, waitForQuiet } from '../tests/harness.mjs';
++
++import { observeMergedRows, finishMerged, cropMerged } from './debug/merged-rows.mjs';
+ 
+ const argv = process.argv.slice(2);
+ const flags = {};
+@@ -130,6 +132,7 @@
+ async function one(app, url, idx) {
+   const page = await app.context.newPage();
+   const rec = { url, idx, skipped: null, hides: [], labels: [], t: Date.now() };
++  await page.addInitScript(observeMergedRows);
+   // Round 8: every hide ever applied, also one taken back later (an early-pass hide the full
+   // pass undid is not in the final state). ms is page time.
+   await page.addInitScript(() => {
+@@ -184,6 +187,7 @@
+       return { tag: g.tagName, cls: String(g.className).slice(0, 60), units: g.querySelectorAll('[data-winnow]').length, text: t.join(' | ').slice(0, 200), links: [...g.querySelectorAll('a[href], button, [role=button], input, select, textarea')].filter((e) => !off(e)).map((e) => `${e.tagName} ${(e.textContent.trim() || e.getAttribute('aria-label') || e.title || '').slice(0, 40)}`).slice(0, 12) };
+     })).catch(() => null);
+     rec.hides = rows.filter((r) => r.decision?.action === 'hide').map(slim);
++    await finishMerged(page, rec);
+     rec.labels = rows.filter((r) => r.decision?.action !== 'hide' && r.desc?.facts?.gateLabel).map(slim);
+     // Round 6, banner recall: the unlabelled banner, frame and link-block regions Winnow kept
+     // or was unsure about (with --crops banners), so the teacher can say which were adverts.
+@@ -195,10 +199,16 @@
+     if (CROPS === 'frames' || flags.frames === 'true') rec.frames = rows.filter((r) => r.desc?.frame && (r.desc?.w ?? 0) >= 40 && (r.desc?.h ?? 0) >= 30).map(slim);
+     // Crops: show everything again (Winnow's own stop), then one screenshot per region.
+     const want = CROPS === 'none' ? [] : CROPS === 'labels' ? [...rec.hides, ...rec.labels] : CROPS === 'banners' ? [...rec.hides, ...(rec.others ?? [])] : CROPS === 'frames' ? (rec.frames ?? []) : rec.hides;
+-    if (want.length) {
++    const mergedCrops = CROPS !== 'none' && CROPS !== 'frames' && rec.mergedAudit.rows.length;
++    const ordinary = want.filter((r) => r.mergedId === undefined);
++    if (want.length || mergedCrops) {
+       await app.sw.evaluate((t) => chrome.tabs.sendMessage(t, { type: 'stop' }, { frameId: 0 }).catch(() => null), tabId);
+       await page.waitForTimeout(400);
+-      for (const r of want.slice(0, MAX_CROPS)) {
++      // Preserve ordinary crop slots. Use remaining slots for merged rows,
++      // including those released before dump. Reasons logged when over budget.
++      const regular = ordinary.slice(0, MAX_CROPS);
++      if (mergedCrops) await cropMerged(page, rec, path.join(OUT, 'crops'), MAX_CROPS - regular.length);
++      for (const r of regular) {
+         const file = `${idx}-${r.i}.jpg`;
+         try {
+           const loc = page.locator(`[data-winnow-dump="${r.i}"]`).first();
