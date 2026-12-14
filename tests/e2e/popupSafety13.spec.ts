@@ -79,7 +79,10 @@ for (const [name, script] of Object.entries({
   PageDown: `addEventListener('keydown',e=>{if(e.key==='PageDown')e.preventDefault()},true)`,
   focus: `document.addEventListener('focusin',e=>{if(article.contains(e.target))e.target.blur()},true)`,
   wheel: `addEventListener('wheel',e=>e.preventDefault(),{passive:false})`,
-  touch: `document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})`,
+  touch: `document.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (e.isTrusted && e.defaultPrevented) body.dataset.blockedSwipe = 'yes';
+  }, {passive:false})`,
 })) {
   test(`a real blocked ${name} rolls back a pick and a rule`, async () => {
     for (const rebuilt of [false, true]) {
@@ -97,7 +100,14 @@ for (const [name, script] of Object.entries({
         await page.mouse.move(470, 120);
         await page.mouse.wheel(0, 250);
       } else if (name === 'touch') {
-        await cdp.send('Input.synthesizeScrollGesture', { x: 420, y: 550, yDistance: -250, gestureSourceType: 'touch', speed: 2000 });
+        // A compositor scroll alone does not establish that the document
+        // received a cancellable gesture. Verify the site's own listener.
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 420, y: 550 }] });
+        for (const y of [500, 400, 300]) {
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 420, y }] });
+        }
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await expect(page.locator('body')).toHaveAttribute('data-blocked-swipe', 'yes');
       } else await page.keyboard.press(name);
       await expect.poll(async () => (await ui(cdp)).toast).toContain(rebuilt ? 'was not applied' : 'Not hidden');
       expect(await rect(page, '#notice')).toBeTruthy();

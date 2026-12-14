@@ -20,7 +20,8 @@ const CSS = `
 .t.act{pointer-events:auto;display:flex;gap:12px;align-items:center}
 .t.act span{min-width:0}
 @media (max-width:360px){.t.act{flex-direction:column;align-items:flex-start;gap:6px}}
-.t.act.slim{flex-direction:column;align-items:flex-start;gap:6px;max-width:min(220px,50vw)}
+.t.act.compact,.t.act.slim{flex-direction:column;align-items:flex-start;gap:6px;max-width:min(280px,65vw)}
+.t.act.slim{max-width:min(220px,50vw)}
 .t button{max-width:100%;overflow-wrap:anywhere;flex:none;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:28px;padding:5px 12px;border-radius:6px;border:1px solid #9fd3b8;background:transparent;color:#d7f5e6;cursor:pointer}
 .t button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.t:not(.on){transition:none}}
@@ -245,6 +246,9 @@ export class Toast {
             this.branches.add(node);
           }
         }
+        // Concealed fixed dialogs can retain their original geometry.
+        // Their invisible buttons must not displace Undo onto a live link.
+        if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
         for (const r of el.getClientRects()) {
           if (r.width && r.height && r.bottom > 0 && r.top < innerHeight) controls.push(r);
           if (controls.length >= 400) break;
@@ -270,7 +274,11 @@ export class Toast {
     };
     let best = Infinity;
     let placement = '';
-    let slim = false;
+    let bestSize = '';
+    const setSize = (size: string) => {
+      b.classList.toggle('compact', size === 'compact');
+      b.classList.toggle('slim', size === 'slim');
+    };
     const fit = (x: number, y: number, width: number, height: number): number => {
       const overlaps = (r: DOMRect) => x < r.right + 4 && y < r.bottom + 4 &&
         x + width > r.left - 4 && y + height > r.top - 4;
@@ -283,20 +291,43 @@ export class Toast {
       const r = b.getBoundingClientRect();
       if (!fit(r.x,r.y,r.width,r.height)) return;
     }
+    // Between the preferred rows, the first clear position is just below
+    // a control. Walk its bottom edge past any overlapping controls. This
+    // also finds narrow gaps when a different font adds a line of text.
+    const ordered = (focused ? [...controls, focused] : controls).sort((a, b) => a.top - b.top);
+    function* gaps(x: number, width: number, height: number, bottom: number) {
+      let y = 16;
+      for (const r of ordered) {
+        if (x >= r.right + 4 || x + width <= r.left - 4) continue;
+        if (y + height <= r.top - 4 && y > 16) yield y;
+        y = Math.max(y, Math.ceil(r.bottom + 4));
+        if (y > bottom) return;
+      }
+      if (y > 16) yield y;
+    }
     // Prefer a corner, then a gap between toolbars. A dense column of
     // links can fill every row while leaving room beside it for Undo.
-    for (const narrow of [false, true]) {
-      if (narrow && (!b.classList.contains('act') || innerWidth > 720)) break;
-      b.classList.toggle('slim', narrow);
+    // Half-width can add enough wrapped lines to cover a button below
+    // the receipt. Try fitting beside the receipt at a wider size first.
+    for (const size of ['', 'compact', 'slim']) {
+      if (size && (!b.classList.contains('act') || innerWidth > 720)) break;
+      setSize(size);
       const { width, height } = b.getBoundingClientRect();
-      if (narrow && height > innerHeight - 32) break;
+      if (size && height > innerHeight - 32) break;
       const bottom = Math.max(16, innerHeight - height - 16);
       const rows = [bottom, 16];
       if (bottom > 16) {
         for (const fraction of [.8, .2, .5]) rows.push(Math.round(16 + fraction * (bottom - 16)));
       }
-      for (const y of rows) for (const left of [false, true]) {
-        const x = left ? 16 : innerWidth - width - 16;
+      const rightX = (document.documentElement.clientWidth || innerWidth) - width - 16;
+      function* candidates() {
+        for (const y of rows) for (const left of [false, true]) yield { y, left };
+        for (const left of [false, true]) {
+          for (const y of gaps(left ? 16 : rightX, width, height, bottom)) yield { y, left };
+        }
+      }
+      for (const { y, left } of candidates()) {
+        const x = left ? 16 : rightX;
         const hits = fit(x,y,width,height);
         if (hits >= best) continue;
         const anchored = y === bottom && bottom > 16;
@@ -304,10 +335,10 @@ export class Toast {
           anchored ? '16px' : 'auto', left ? '16px' : 'auto'].join(' ');
         if (!hits) { b.style.inset = placement; return; }
         best = hits;
-        slim = narrow;
+        bestSize = size;
       }
     }
-    b.classList.toggle('slim', slim);
+    setSize(bestSize);
     b.style.inset = placement;
   }
 

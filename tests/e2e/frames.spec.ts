@@ -132,13 +132,18 @@ test('plumbing: a report that lands while its region is with the model is not lo
 });
 
 /** Every message content scripts send to the service worker, logged in the worker. */
-async function logMessages(on: boolean): Promise<{ type: string; frameId: number; size: number; t: number }[]> {
+type FrameMessage = { type: string; frameId: number; size: number; t: number; token?: string; lookup?: string[] };
+async function logMessages(on: boolean): Promise<FrameMessage[]> {
   return app.sw.evaluate((on) => {
-    const g = globalThis as unknown as { __wlog?: { type: string; frameId: number; size: number; t: number }[]; __wlis?: (m: { type: string }, s: chrome.runtime.MessageSender) => void };
+    const g = globalThis as unknown as { __wlog?: FrameMessage[]; __wlis?: (m: { type: string; token?: string; tokens?: string[] }, s: chrome.runtime.MessageSender) => void };
     if (on) {
       g.__wlog = [];
       if (!g.__wlis) {
-        g.__wlis = (m, s) => void g.__wlog?.push({ type: m?.type, frameId: s.frameId ?? -1, size: JSON.stringify(m).length, t: Date.now() });
+        g.__wlis = (m, s) => void g.__wlog?.push({
+          type: m?.type, frameId: s.frameId ?? -1, size: JSON.stringify(m).length, t: Date.now(),
+          token: m?.type === 'frameSelf' ? m.token : undefined,
+          lookup: m?.type === 'frameSelfGet' && Object.keys(m).length === 2 ? m.tokens : undefined,
+        });
         chrome.runtime.onMessage.addListener(g.__wlis);
       }
       return [];
@@ -155,10 +160,20 @@ test('child frames stay cheap and inert: a few small reports, no hiding, silent 
   const { page } = await openArticle();
   await page.waitForTimeout(7000); // past the last report (8 s) and the 10 s stop
   const log = (await logMessages(false)).filter((m) => m.frameId !== 0);
-  // Child frames send only their check and their reports (no hello, judge or report from the
-  // ad-sized frames); each report is small.
+  // A hidden container can check a nested frame for replacement content.
+  // The lookup carries only tokens from previous reports, never page data.
   const types = new Set(log.map((m) => m.type));
-  for (const t of types) expect(['frameCheck', 'frameFull', 'frameSelf', 'hello', 'report', 'navigated'], t).toContain(t);
+  for (const t of types) expect(['frameCheck', 'frameFull', 'frameSelf', 'frameSelfGet', 'hello', 'report', 'navigated'], t).toContain(t);
+  const reported = new Set<string>();
+  for (const m of log) {
+    if (m.token) reported.add(m.token);
+    if (m.type !== 'frameSelfGet') continue;
+    expect(m.size).toBeLessThan(1200);
+    expect(Array.isArray(m.lookup)).toBe(true);
+    expect(m.lookup!.length).toBeGreaterThan(0);
+    expect(m.lookup!.length).toBeLessThanOrEqual(24);
+    for (const token of m.lookup!) expect(reported.has(token)).toBe(true);
+  }
   const selfs = log.filter((m) => m.type === 'frameSelf');
   expect(selfs.length).toBeGreaterThan(0);
   for (const m of selfs) expect(m.size).toBeLessThan(1200);

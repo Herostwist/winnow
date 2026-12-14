@@ -25,12 +25,19 @@ test.beforeAll(async () => {
 test.beforeEach(async () => reset10(app));
 test.afterAll(async () => close?.());
 
-for (const mode of ['list','reply','rtl','long','inline','ancestor','paragraph']) test('notice leaves site actions and late results free — '+mode, async () => {
+for (const mode of ['list','reply','rtl','long','inline','ancestor','paragraph','gap']) test('notice leaves site actions and late results free — '+mode, async () => {
   const {page,tabId} = await open(app,'http://coast.test:'+port+'/'+(mode==='list'||mode==='rtl'?'list':'reply'),320,['list','rtl','long'].includes(mode)?635:555);
   try {
     if (mode==='rtl') {
       await page.evaluate(()=>document.documentElement.dir='rtl');
       await page.emulateMedia({forcedColors:'active',reducedMotion:'reduce'});
+    }
+    if (mode === 'gap') {
+      // Leave a clear band between two fixed controls at a non-standard height.
+      await page.addStyleTag({content: `
+        header button {height:128px;width:48%}
+        #download {left:12px;right:12px;top:300px;bottom:auto;height:144px}
+      `});
     }
     expect((await pick(app,tabId)).ok).toBe(true);
     const heading = await page.getByText('Get weekly offers').boundingBox();
